@@ -4,49 +4,48 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-11-30-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-01-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" Software is a great combination between artistry and engineering. "*  
-> — **Bill Gates**
+> *" The best code is no code at all. "*  
+> — **Jeff Atwood**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-11-30`)
+## 📌 Latest Digest Snapshot (`2026-12-01`)
 
-### 💡 Today I Learned: Security Engineering
-#### Timing Attacks & Safe String Comparison
+### 💡 Today I Learned: Terminal Productivity
+#### Quick File Backup & Directory Jumping in Bash
 
-Comparing secret hashes or API tokens using standard `==` is vulnerable to timing attacks (it exits early on the first mismatched byte).
-In Python, always use `hmac.compare_digest`:
-```python
-import hmac
-is_valid = hmac.compare_digest(user_token, secret_token)
+Use brace expansion for quick file backups without retyping:
+```bash
+cp /etc/nginx/nginx.conf{,.backup}
+# Expands to: cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.backup
 ```
-This runs in constant time, preventing attackers from measuring response latency to deduce tokens.
+And use `cd -` to instantly flip between your current directory and the previous one.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 502,132**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 502,375**)
   > A collective list of free APIs
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 483,685**)
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 485,617**)
   > Reverse engineer anything with agents, from app behavior down to native binaries.
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 459,751**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 459,805**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 402,489**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 402,852**)
   > :books: Freely available programming books
 
-- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 395,453**)
+- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 395,501**)
   > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
@@ -54,26 +53,26 @@ This runs in constant time, preventing attackers from measuring response latency
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**Sudoku's Hidden Rule**](https://cyrusjavan.com/posts/solving-with-uniqueness/) · `84 pts` · *by multifasciatus*
-- [**Claude and I found a dwarf planet candidate**](https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate) · `261 pts` · *by nhatcher*
-- [**Post-quantum encryption adoption**](https://radar.cloudflare.com/post-quantum) · `188 pts` · *by mfiguiere*
-- [**Ozempic indirectly boosts fertility, causing surprise pregnancies**](https://health.clevelandclinic.org/ozempic-babies) · `105 pts` · *by illidan1000*
+- [**Advent of Code 2026**](https://adventofcode.com/2026) · `75 pts` · *by meffmadd*
+- [**Fake Meta Ads Manager apps passed App Store review; two ran as Apple's top ad**](https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/) · `40 pts` · *by itshusseinsaleh*
+- [**Bob's Company**](https://lucumr.pocoo.org/2026/11/28/bob/) · `302 pts` · *by BerislavLopac*
+- [**Show HN: A GUI for polishing the text your coding agent writes**](https://draftmux.raine.dev/) · `81 pts` · *by rane*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**🍲 Welcome to the OSS Potluck Party! 🎉**](https://dev.to/necoz/welcome-to-the-oss-potluck-party-hcl) `#opensource` `#discuss` `#watercooler` · *by nyaomaru*
-- [**🐾 DEV Pet Corner #8: Show Us Your Pets!**](https://dev.to/hemapriya_kanagala/dev-pet-corner-8-show-us-your-pets-2gf0) `#discuss` `#community` `#watercooler` · *by Hemapriya Kanagala*
-- [**A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent**](https://dev.to/gde/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven-by-an-agent-109e) `#webmcp` `#chrome` `#ai` · *by xbill*
-- [**No model grades the model. Then who grades the gate?**](https://dev.to/nikolai_38/no-model-grades-the-model-then-who-grades-the-gate-i2c) `#ai` `#agents` `#testing` · *by Nikolai*
+- [**🗓️ Monthly Dev Report: November 2026**](https://dev.to/francistrdev/monthly-dev-report-november-2026-29ml) `#discuss` `#community` `#devjournal` · *by FrancisTRᴅᴇᴠ*
+- [**Placeholder não é instrução: uma lição de UX no meu MVP**](https://dev.to/he4rt/placeholder-nao-e-instrucao-uma-licao-de-ux-no-meu-mvp-2203) `#braziliandevs` `#ux` `#webdev` · *by Evelyn Lacerda*
+- [**2026 Developer Advent Calendars.**](https://dev.to/jarvisscript/2026-developer-advent-calendars-djd) `#coding` `#learning` `#programming` · *by Chris Jarvis*
+- [**What to do when users create multiple accounts to abuse your AI**](https://dev.to/hiper2d/what-to-do-when-users-create-multiple-accounts-to-abuse-your-ai-3mb2) `#ai` `#webdev` `#security` · *by Aliaksei Zelianouski*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $60,004.00 | 🟢 `+0.84%` |
-| **Ethereum** | `ETH` | $1,671.78 | 🟢 `+1.31%` |
-| **Solana** | `SOL` | $71.78 | 🟢 `+1.27%` |
-| **BNB** | `BNB` | $554.88 | 🟢 `+0.49%` |
+| **Bitcoin** | `BTC` | $60,454.00 | 🟢 `+2.66%` |
+| **Ethereum** | `ETH` | $1,695.74 | 🟢 `+4.01%` |
+| **Solana** | `SOL` | $72.99 | 🟢 `+3.66%` |
+| **BNB** | `BNB` | $560.04 | 🟢 `+1.97%` |
 
 ---
 
@@ -82,6 +81,7 @@ This runs in constant time, preventing attackers from measuring response latency
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-01](digest/2026/12/2026-12-01.md)
 - 📄 [2026-11-30](digest/2026/11/2026-11-30.md)
 - 📄 [2026-11-29](digest/2026/11/2026-11-29.md)
 - 📄 [2026-11-28](digest/2026/11/2026-11-28.md)
@@ -96,7 +96,6 @@ This runs in constant time, preventing attackers from measuring response latency
 - 📄 [2026-11-19](digest/2026/11/2026-11-19.md)
 - 📄 [2026-11-18](digest/2026/11/2026-11-18.md)
 - 📄 [2026-11-17](digest/2026/11/2026-11-17.md)
-- 📄 [2026-11-16](digest/2026/11/2026-11-16.md)
 
 </details>
 
