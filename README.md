@@ -4,50 +4,51 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-02-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-03-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" Talk is cheap. Show me the code. "*  
-> — **Linus Torvalds**
+> *" Simplicity is prerequisite for reliability. "*  
+> — **Edsger W. Dijkstra**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-02`)
+## 📌 Latest Digest Snapshot (`2026-12-03`)
 
-### 💡 Today I Learned: Git Pro Tip
-#### Git Worktree: Work on Multiple Branches Without Stashing
+### 💡 Today I Learned: Python Optimization
+#### Use `__slots__` to Slash Memory Usage in Class Instances
 
-Instead of stashing uncommitted changes or cloning the repo multiple times when an urgent bugfix arrives, use `git worktree`:
-```bash
-git worktree add ../hotfix-branch hotfix
-# Now you have an isolated directory linked to the hotfix branch!
-# When done:
-git worktree remove ../hotfix-branch
+When creating millions of lightweight objects, Python dictionaries (`__dict__`) add massive memory overhead. Define `__slots__`:
+```python
+class Coordinate:
+    __slots__ = ('x', 'y')
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
 ```
-This saves tons of context switching and avoids messing up your working tree.
+This prevents dynamic attribute creation and can reduce memory footprint by up to **60-70%**.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 502,635**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 502,825**)
   > A collective list of free APIs
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 487,178**)
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 488,507**)
   > Reverse engineer anything with agents, from app behavior down to native binaries.
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 459,870**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 459,906**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,065**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,160**)
   > :books: Freely available programming books
 
-- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 395,578**)
+- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 395,622**)
   > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
@@ -55,26 +56,26 @@ This saves tons of context switching and avoids messing up your working tree.
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**NSA advises immediate transition to post-quantum cryptography**](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) · `1013 pts` · *by intunderflow*
-- [**The end of freelance web development**](https://marcarea.com/weblog/2026/11/04/ai-and-me) · `144 pts` · *by vishnugupta*
-- [**Amber Eye: a Slay the Spire engine approaching top-level play**](https://8e9f.github.io/amber_eye/) · `64 pts` · *by gcmeplz*
-- [**Zig gets improved float parser/formatter**](https://codeberg.org/ziglang/zig/pulls/37793) · `63 pts` · *by Retro_Dev*
+- [**Prelude 9B open European model**](https://openeurollm.eu/blog/prelude-announcement) · `735 pts` · *by magru*
+- [**NixOS 26.11**](https://nixos.org/blog/announcements/2026/nixos-2611/) · `307 pts` · *by lostmsu*
+- [**macOS 27.3: New "Accessibility" Permission Warning Is Beyond Ridiculous**](https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous/) · `117 pts` · *by latexr*
+- [**Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090**](https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090) · `122 pts` · *by bobbitybobob*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**What Breaks After You Ship With AI?**](https://dev.to/codenewbie/what-breaks-after-you-ship-with-ai-1bb6) `#codenewbie` `#podcast` `#ai` · *by Lauren Lee👩🏼‍💻*
-- [**is-kit Reached 200 Stars ⭐🎉 It's No Longer Just My Project!**](https://dev.to/necoz/is-kit-reached-200-stars-its-no-longer-just-my-project-4l5f) `#typescript` `#opensource` `#webdev` · *by nyaomaru*
-- [**The TorchTPU Book: A Free Guide to PyTorch on Cloud TPU, With Numbers You Can Check**](https://dev.to/gde/the-torchtpu-book-a-free-guide-to-pytorch-on-cloud-tpu-with-numbers-you-can-check-28cj) `#pytorch` `#tpu` `#machinelearning` · *by Omotayo Aina*
-- [**Cloud SQL disaster recovery across regions: one approval, a fence, and what eight failovers taught us**](https://dev.to/gde/cloud-sql-disaster-recovery-across-regions-one-approval-a-fence-and-what-eight-failovers-taught-222f) `#googlecloud` `#postgres` `#devops` · *by Miguel Moreno*
+- [**The Third Cup: A Place to Land**](https://dev.to/thethirdcup/the-third-cup-a-place-to-land-2kec) `#discuss` `#career` `#programming` · *by xulingfeng*
+- [**How I Turned Gemini Neon Into a Full Video Production Pipeline**](https://dev.to/googleai/how-i-turned-gemini-neon-into-a-full-video-production-pipeline-2k85) `#ai` `#googlecloud` `#gemini` · *by Patrick Kelly*
+- [**🛠️🐈 Catbot's Job Hunting Tool**](https://dev.to/annavi11arrea1/catbots-job-hunting-tool-1bp1) `#ai` `#webdev` `#productivity` · *by Anna Villarreal*
+- [**Pip the Robot Who Forgot Everything: A Storybook Guide to AI Agent Memory**](https://dev.to/amananandrai/pip-the-robot-who-forgot-everything-a-storybook-guide-to-ai-agent-memory-10cp) `#ai` `#agents` `#rag` · *by amananandrai*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $59,700.00 | 🔴 `-1.34%` |
-| **Ethereum** | `ETH` | $1,676.25 | 🔴 `-0.63%` |
-| **Solana** | `SOL` | $72.61 | 🔴 `-1.29%` |
-| **BNB** | `BNB` | $565.52 | 🟢 `+0.66%` |
+| **Bitcoin** | `BTC` | $52,948.00 | 🔴 `-10.21%` |
+| **Ethereum** | `ETH` | $1,618.90 | 🔴 `-1.70%` |
+| **Solana** | `SOL` | $69.02 | 🔴 `-2.23%` |
+| **BNB** | `BNB` | $520.43 | 🔴 `-6.92%` |
 
 ---
 
@@ -83,6 +84,7 @@ This saves tons of context switching and avoids messing up your working tree.
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-03](digest/2026/12/2026-12-03.md)
 - 📄 [2026-12-02](digest/2026/12/2026-12-02.md)
 - 📄 [2026-12-01](digest/2026/12/2026-12-01.md)
 - 📄 [2026-11-30](digest/2026/11/2026-11-30.md)
@@ -97,7 +99,6 @@ This saves tons of context switching and avoids messing up your working tree.
 - 📄 [2026-11-21](digest/2026/11/2026-11-21.md)
 - 📄 [2026-11-20](digest/2026/11/2026-11-20.md)
 - 📄 [2026-11-19](digest/2026/11/2026-11-19.md)
-- 📄 [2026-11-18](digest/2026/11/2026-11-18.md)
 
 </details>
 
