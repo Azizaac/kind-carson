@@ -4,51 +4,48 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-03-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-04-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" Simplicity is prerequisite for reliability. "*  
-> — **Edsger W. Dijkstra**
+> *" Any fool can write code that a computer can understand. Good programmers write code that humans can understand. "*  
+> — **Martin Fowler**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-03`)
+## 📌 Latest Digest Snapshot (`2026-12-04`)
 
-### 💡 Today I Learned: Python Optimization
-#### Use `__slots__` to Slash Memory Usage in Class Instances
+### 💡 Today I Learned: Linux & DevOps
+#### Inspect Open Network Ports Without Installing `netstat`
 
-When creating millions of lightweight objects, Python dictionaries (`__dict__`) add massive memory overhead. Define `__slots__`:
-```python
-class Coordinate:
-    __slots__ = ('x', 'y')
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
+On modern Linux distributions, `ss` is the modern replacement for deprecated `netstat`:
+```bash
+# -t (TCP), -u (UDP), -l (Listening), -p (Process), -n (Numeric ports)
+sudo ss -tulpn
 ```
-This prevents dynamic attribute creation and can reduce memory footprint by up to **60-70%**.
+It is much faster than `netstat` because it reads socket stats directly from kernel space via netlink.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 502,825**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 502,917**)
   > A collective list of free APIs
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 488,507**)
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 489,115**)
   > Reverse engineer anything with agents, from app behavior down to native binaries.
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 459,906**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 459,916**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,160**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,191**)
   > :books: Freely available programming books
 
-- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 395,622**)
+- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 395,640**)
   > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
@@ -56,26 +53,26 @@ This prevents dynamic attribute creation and can reduce memory footprint by up t
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**Prelude 9B open European model**](https://openeurollm.eu/blog/prelude-announcement) · `735 pts` · *by magru*
-- [**NixOS 26.11**](https://nixos.org/blog/announcements/2026/nixos-2611/) · `307 pts` · *by lostmsu*
-- [**macOS 27.3: New "Accessibility" Permission Warning Is Beyond Ridiculous**](https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous/) · `117 pts` · *by latexr*
-- [**Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090**](https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090) · `122 pts` · *by bobbitybobob*
+- [**How I almost found the eMudhra d=4 Private Key**](https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html) · `165 pts` · *by hannob*
+- [**An OS with no threads: The Actor Model**](https://www.timdbg.com/posts/dbgos-actor-model/) · `91 pts` · *by ingve*
+- [**Avoiding embarrassment is getting expensive**](https://tornikeo.com/avoiding-embarrassment/) · `165 pts` · *by tornikeo*
+- [**Keeping HTTPS Connections Safe in Chrome**](https://blog.google/security/keeping-https-connections-safe-in-chrome/) · `320 pts` · *by arwt*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**The Third Cup: A Place to Land**](https://dev.to/thethirdcup/the-third-cup-a-place-to-land-2kec) `#discuss` `#career` `#programming` · *by xulingfeng*
 - [**How I Turned Gemini Neon Into a Full Video Production Pipeline**](https://dev.to/googleai/how-i-turned-gemini-neon-into-a-full-video-production-pipeline-2k85) `#ai` `#googlecloud` `#gemini` · *by Patrick Kelly*
-- [**🛠️🐈 Catbot's Job Hunting Tool**](https://dev.to/annavi11arrea1/catbots-job-hunting-tool-1bp1) `#ai` `#webdev` `#productivity` · *by Anna Villarreal*
-- [**Pip the Robot Who Forgot Everything: A Storybook Guide to AI Agent Memory**](https://dev.to/amananandrai/pip-the-robot-who-forgot-everything-a-storybook-guide-to-ai-agent-memory-10cp) `#ai` `#agents` `#rag` · *by amananandrai*
+- [**Your 400 Bookmarked Articles Are Not a Knowledge Base**](https://dev.to/necoz/your-400-bookmarked-articles-are-not-a-knowledge-base-3fna) `#productivity` `#learning` `#career` · *by 𝗝𝗼𝗵𝗻*
+- [**Do Better WebMCP Descriptions Improve Tool Selection? Build a Controlled Evaluation**](https://dev.to/gde/do-better-webmcp-descriptions-improve-tool-selection-build-a-controlled-evaluation-10ai) `#mcp` `#ai` `#testing` · *by Raju Dandigam*
+- [**Catbot Skin Update and Performance Optimization 🪞**](https://dev.to/annavi11arrea1/catbot-skin-update-and-performance-optimization-1n5g) `#ai` `#blender` `#claude` · *by Anna Villarreal*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $52,948.00 | 🔴 `-10.21%` |
-| **Ethereum** | `ETH` | $1,618.90 | 🔴 `-1.70%` |
-| **Solana** | `SOL` | $69.02 | 🔴 `-2.23%` |
-| **BNB** | `BNB` | $520.43 | 🔴 `-6.92%` |
+| **Bitcoin** | `BTC` | $51,907.00 | 🟢 `+1.55%` |
+| **Ethereum** | `ETH` | $1,577.76 | 🟢 `+4.95%` |
+| **Solana** | `SOL` | $65.81 | 🟢 `+4.45%` |
+| **BNB** | `BNB` | $505.32 | 🟢 `+0.83%` |
 
 ---
 
@@ -84,6 +81,7 @@ This prevents dynamic attribute creation and can reduce memory footprint by up t
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-04](digest/2026/12/2026-12-04.md)
 - 📄 [2026-12-03](digest/2026/12/2026-12-03.md)
 - 📄 [2026-12-02](digest/2026/12/2026-12-02.md)
 - 📄 [2026-12-01](digest/2026/12/2026-12-01.md)
@@ -98,7 +96,6 @@ This prevents dynamic attribute creation and can reduce memory footprint by up t
 - 📄 [2026-11-22](digest/2026/11/2026-11-22.md)
 - 📄 [2026-11-21](digest/2026/11/2026-11-21.md)
 - 📄 [2026-11-20](digest/2026/11/2026-11-20.md)
-- 📄 [2026-11-19](digest/2026/11/2026-11-19.md)
 
 </details>
 
