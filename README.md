@@ -4,48 +4,52 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-04-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-05-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" Any fool can write code that a computer can understand. Good programmers write code that humans can understand. "*  
-> — **Martin Fowler**
+> *" First, solve the problem. Then, write the code. "*  
+> — **John Johnson**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-04`)
+## 📌 Latest Digest Snapshot (`2026-12-05`)
 
-### 💡 Today I Learned: Linux & DevOps
-#### Inspect Open Network Ports Without Installing `netstat`
+### 💡 Today I Learned: Database & SQL
+#### Avoid `OFFSET` for Large Pagination (Keyset / Cursor Pagination)
 
-On modern Linux distributions, `ss` is the modern replacement for deprecated `netstat`:
-```bash
-# -t (TCP), -u (UDP), -l (Listening), -p (Process), -n (Numeric ports)
-sudo ss -tulpn
+`LIMIT 20 OFFSET 100000` forces the database engine to scan 100,020 rows and discard the first 100,000, causing severe I/O bottlenecks.
+Instead, use **Keyset Pagination (Seek method)**:
+```sql
+SELECT id, title, created_at 
+FROM posts 
+WHERE id > 100000 
+ORDER BY id ASC 
+LIMIT 20;
 ```
-It is much faster than `netstat` because it reads socket stats directly from kernel space via netlink.
+This utilizes the B-Tree primary index directly in O(log N) lookup time.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 502,917**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 502,997**)
   > A collective list of free APIs
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 489,115**)
-  > Reverse engineer anything with agents, from app behavior down to native binaries.
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 489,755**)
+  > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/GkcryMnJDM
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 459,916**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 459,928**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,191**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,228**)
   > :books: Freely available programming books
 
-- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 395,640**)
+- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 395,661**)
   > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
@@ -53,26 +57,26 @@ It is much faster than `netstat` because it reads socket stats directly from ker
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**How I almost found the eMudhra d=4 Private Key**](https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html) · `165 pts` · *by hannob*
-- [**An OS with no threads: The Actor Model**](https://www.timdbg.com/posts/dbgos-actor-model/) · `91 pts` · *by ingve*
-- [**Avoiding embarrassment is getting expensive**](https://tornikeo.com/avoiding-embarrassment/) · `165 pts` · *by tornikeo*
-- [**Keeping HTTPS Connections Safe in Chrome**](https://blog.google/security/keeping-https-connections-safe-in-chrome/) · `320 pts` · *by arwt*
+- [**My OpenAI Dot made a discovery without me asking**](https://echo.ls/dots-cwc/) · `407 pts` · *by maplet*
+- [**OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]**](https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf) · `144 pts` · *by xhevahir*
+- [**What broke when I enabled PQC for Git and SSH**](https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f) · `22 pts` · *by tukHelix*
+- [**Did AI rediscover a cryptographic attack NSA had known since 2015?**](https://an.dywa.ng/ecc.html) · `841 pts` · *by cbeuw*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**How I Turned Gemini Neon Into a Full Video Production Pipeline**](https://dev.to/googleai/how-i-turned-gemini-neon-into-a-full-video-production-pipeline-2k85) `#ai` `#googlecloud` `#gemini` · *by Patrick Kelly*
-- [**Your 400 Bookmarked Articles Are Not a Knowledge Base**](https://dev.to/necoz/your-400-bookmarked-articles-are-not-a-knowledge-base-3fna) `#productivity` `#learning` `#career` · *by 𝗝𝗼𝗵𝗻*
-- [**Do Better WebMCP Descriptions Improve Tool Selection? Build a Controlled Evaluation**](https://dev.to/gde/do-better-webmcp-descriptions-improve-tool-selection-build-a-controlled-evaluation-10ai) `#mcp` `#ai` `#testing` · *by Raju Dandigam*
-- [**Catbot Skin Update and Performance Optimization 🪞**](https://dev.to/annavi11arrea1/catbot-skin-update-and-performance-optimization-1n5g) `#ai` `#blender` `#claude` · *by Anna Villarreal*
+- [**Her AI Studio's year-end fundraiser is live, and we'd love your help!**](https://dev.to/heraistudio/her-ai-studios-year-end-fundraiser-is-live-and-wed-love-your-help-25ha) `#ai` `#womenintech` `#arduino` · *by Jess Lee*
+- [**What was your win this week?**](https://dev.to/devteam/what-was-your-win-this-week-2j2k) `#weeklyretro` · *by Jess Lee*
+- [**Congrats to November's MLH x DEV Writing Challenge Winner!**](https://dev.to/devteam/congrats-to-novembers-mlh-x-dev-writing-challenge-winner-293e) `#devchallenge` `#mlhacks` `#hackathon` · *by Jem*
+- [**Dev Opportunity Radar #28: $1M Equity-Free Startup Grants, OpenAI Foundation Fellowship, and Free Google Play x Unity Game Developer Program**](https://dev.to/devengers/dev-opportunity-radar-28-1m-equity-free-startup-grants-openai-foundation-fellowship-and-free-3h3e) `#discuss` `#community` `#opportunities` · *by Hemapriya Kanagala*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $51,907.00 | 🟢 `+1.55%` |
-| **Ethereum** | `ETH` | $1,577.76 | 🟢 `+4.95%` |
-| **Solana** | `SOL` | $65.81 | 🟢 `+4.45%` |
-| **BNB** | `BNB` | $505.32 | 🟢 `+0.83%` |
+| **Bitcoin** | `BTC` | $44,223.00 | 🔴 `-13.96%` |
+| **Ethereum** | `ETH` | $1,397.30 | 🔴 `-9.56%` |
+| **Solana** | `SOL` | $56.99 | 🔴 `-14.62%` |
+| **BNB** | `BNB` | $435.24 | 🔴 `-13.85%` |
 
 ---
 
@@ -81,6 +85,7 @@ It is much faster than `netstat` because it reads socket stats directly from ker
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-05](digest/2026/12/2026-12-05.md)
 - 📄 [2026-12-04](digest/2026/12/2026-12-04.md)
 - 📄 [2026-12-03](digest/2026/12/2026-12-03.md)
 - 📄 [2026-12-02](digest/2026/12/2026-12-02.md)
@@ -95,7 +100,6 @@ It is much faster than `netstat` because it reads socket stats directly from ker
 - 📄 [2026-11-23](digest/2026/11/2026-11-23.md)
 - 📄 [2026-11-22](digest/2026/11/2026-11-22.md)
 - 📄 [2026-11-21](digest/2026/11/2026-11-21.md)
-- 📄 [2026-11-20](digest/2026/11/2026-11-20.md)
 
 </details>
 
