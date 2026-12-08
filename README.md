@@ -4,47 +4,49 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-07-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-08-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" Premature optimization is the root of all evil. "*  
-> — **Donald Knuth**
+> *" Software is a great combination between artistry and engineering. "*  
+> — **Bill Gates**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-07`)
+## 📌 Latest Digest Snapshot (`2026-12-08`)
 
-### 💡 Today I Learned: Architecture & API
-#### Design Idempotent APIs with `Idempotency-Key`
+### 💡 Today I Learned: Security Engineering
+#### Timing Attacks & Safe String Comparison
 
-Payment gateways and state-mutating POST endpoints must prevent duplicate execution due to client retries or network drops.
-Accept a client-generated UUID in the `Idempotency-Key` header:
-1. Cache the request status in Redis: `SET key uuid NX EX 86400`.
-2. If key exists, return the cached previous response immediately.
-3. If new, process the request, store the response in Redis, and return.
+Comparing secret hashes or API tokens using standard `==` is vulnerable to timing attacks (it exits early on the first mismatched byte).
+In Python, always use `hmac.compare_digest`:
+```python
+import hmac
+is_valid = hmac.compare_digest(user_token, secret_token)
+```
+This runs in constant time, preventing attackers from measuring response latency to deduce tokens.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 503,382**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 503,627**)
   > A collective list of free APIs
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 491,666**)
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 493,028**)
   > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,000**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,048**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,375**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,451**)
   > :books: Freely available programming books
 
-- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 395,753**)
+- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 395,843**)
   > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
@@ -52,26 +54,26 @@ Accept a client-generated UUID in the `Idempotency-Key` header:
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**Pelican Ride – a 3D ASCII pelican on a bicycle, rendered in a single <pre>**](https://chetaslua.github.io/pelican-ride/) · `268 pts` · *by FiderHi*
-- [**Anonymous Lean proof of resolution of singularities**](https://www.math.ias.edu/~bhatt/resolutions/index.html) · `266 pts` · *by fireflysentinel*
-- [**Making open-source models reliable research assistants for mathematicians**](https://hy.tencent.ai/research/hymath?langVersion=en) · `842 pts` · *by iamjs*
-- [**I spent $715 trying to claim the Pangram bounty using the LessWrong corpus**](https://www.lesswrong.com/posts/JgPRrqnRHqENDmTCy/i-spent-usd715-trying-to-claim-the-pangram-bounty-using-the) · `94 pts` · *by eatitraw*
+- [**Thank You HN: Six Years of Mathematics**](https://news.ycombinator.com/item?id=50798828) · `1028 pts` · *by susam*
+- [**Unprivileged users can hijack TCP ports on Linux kernels since 4.11**](https://www.openwall.com/lists/oss-security/2026/12/07/3) · `620 pts` · *by acossta*
+- [**Ten years ago I asked HN for help**](https://news.ycombinator.com/item?id=50805617) · `65 pts` · *by throwAwayXYZ69*
+- [**Allstate CEO: widespread tech outage was 'necessary' and done 'intentionally'**](https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/) · `253 pts` · *by wglb*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**DEV Wrapped 2026: A Little Year-End Surprise for Our Community ❤️**](https://dev.to/hemapriya_kanagala/dev-wrapped-2026-a-little-year-end-surprise-for-our-community-16la) `#discuss` `#community` `#showdev` · *by Hemapriya Kanagala*
-- [**Necoz Has 53 Cats and Still No House!! 🐈💥**](https://dev.to/necoz/necoz-has-53-cats-and-still-no-house-2j8b) `#necoz` `#opensource` `#community` · *by nyaomaru*
-- [**🐾 DEV Pet Corner #9: Show Us Your Pets!**](https://dev.to/hemapriya_kanagala/dev-pet-corner-9-show-us-your-pets-pn9) `#discuss` `#community` `#watercooler` · *by Hemapriya Kanagala*
-- [**Should AI Argue Small Claims Cases? 16 AI Agents Wanted Receipts.**](https://dev.to/necoz/should-ai-argue-small-claims-cases-16-ai-agents-wanted-receipts-2chj) `#ai` `#agents` `#civictech` · *by Earl Grey*
+- [**DEVengers Pushing to the Theoretical Limits with Exclusive Early Access Organization Features on DEV!**](https://dev.to/devengers/devengers-pushing-to-the-theoretical-limits-with-exclusive-early-access-organization-features-on-m55) `#discuss` `#community` `#css` · *by FrancisTRᴅᴇᴠ*
+- [**The latent heat of developer tools**](https://blog.mlh.com/the-latent-heat-of-developer-tools-529b) `#devtools` `#devrel` `#productivity` · *by Matthew Revell*
+- [**Be Honest: How Much of Your Code Did AI Write in 2026? (I Asked a Room Full of Developers First)**](https://dev.to/maame-codes/be-honest-how-much-of-your-code-did-ai-write-in-2026-i-asked-a-room-full-of-developers-first-58n1) `#discuss` `#ai` `#career` · *by Maame Afua A. P. Fordjour *
+- [**I built a Necoz-inspired website to see who doesn't follow you back on GitHub 🙈🙉**](https://dev.to/necoz/i-built-a-necoz-inspired-website-to-see-who-doesnt-follow-you-back-on-github-570g) `#opensource` `#github` `#showdev` · *by EffessDev*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $48,059.00 | 🟢 `+9.29%` |
-| **Ethereum** | `ETH` | $1,489.67 | 🟢 `+7.21%` |
-| **Solana** | `SOL` | $61.72 | 🟢 `+4.96%` |
-| **BNB** | `BNB` | $463.39 | 🟢 `+5.87%` |
+| **Bitcoin** | `BTC` | $47,785.00 | 🔴 `-0.82%` |
+| **Ethereum** | `ETH` | $1,450.85 | 🔴 `-3.59%` |
+| **Solana** | `SOL` | $60.25 | 🔴 `-4.02%` |
+| **BNB** | `BNB` | $449.76 | 🔴 `-3.11%` |
 
 ---
 
@@ -80,6 +82,7 @@ Accept a client-generated UUID in the `Idempotency-Key` header:
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-08](digest/2026/12/2026-12-08.md)
 - 📄 [2026-12-07](digest/2026/12/2026-12-07.md)
 - 📄 [2026-12-06](digest/2026/12/2026-12-06.md)
 - 📄 [2026-12-05](digest/2026/12/2026-12-05.md)
@@ -94,7 +97,6 @@ Accept a client-generated UUID in the `Idempotency-Key` header:
 - 📄 [2026-11-26](digest/2026/11/2026-11-26.md)
 - 📄 [2026-11-25](digest/2026/11/2026-11-25.md)
 - 📄 [2026-11-24](digest/2026/11/2026-11-24.md)
-- 📄 [2026-11-23](digest/2026/11/2026-11-23.md)
 
 </details>
 
