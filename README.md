@@ -4,75 +4,68 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-09-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-10-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" The best code is no code at all. "*  
-> — **Jeff Atwood**
+> *" Talk is cheap. Show me the code. "*  
+> — **Linus Torvalds**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-09`)
+## 📌 Latest Digest Snapshot (`2026-12-10`)
 
-### 💡 Today I Learned: Terminal Productivity
-#### Quick File Backup & Directory Jumping in Bash
+### 💡 Today I Learned: Git Pro Tip
+#### Git Worktree: Work on Multiple Branches Without Stashing
 
-Use brace expansion for quick file backups without retyping:
+Instead of stashing uncommitted changes or cloning the repo multiple times when an urgent bugfix arrives, use `git worktree`:
 ```bash
-cp /etc/nginx/nginx.conf{,.backup}
-# Expands to: cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.backup
+git worktree add ../hotfix-branch hotfix
+# Now you have an isolated directory linked to the hotfix branch!
+# When done:
+git worktree remove ../hotfix-branch
 ```
-And use `cd -` to instantly flip between your current directory and the previous one.
+This saves tons of context switching and avoids messing up your working tree.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 503,844**)
-  > A collective list of free APIs
+- ⭐ [**tiangolo/fastapi**](https://github.com/tiangolo/fastapi) (`Python` | **★ 75,000**)
+  > FastAPI framework, high performance, easy to learn, fast to code, ready for production
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 494,142**)
-  > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
-
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,104**)
-  > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
-
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,527**)
-  > :books: Freely available programming books
-
-- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 395,897**)
-  > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
+- ⭐ [**docker/compose**](https://github.com/docker/compose) (`Go` | **★ 33,000**)
+  > Define and run multi-container applications with Docker
 
 
 ---
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**Anneal – Formal verification for Rust programs in Lean 4**](https://github.com/google/anneal) · `297 pts` · *by droidjj*
-- [**Kodak Revives Microfilm for Long-Term Records Preservation**](https://www.kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation/) · `100 pts` · *by datruck*
-- [**Nano Banana 3**](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) · `1058 pts` · *by ollin*
-- [**The Intel 8087 chip: logarithm algorithms**](http://www.righto.com/2026/12/intel-8087-logarithm-microcode.html) · `52 pts` · *by signa11*
+- [**GitHub Sponsors took a $1k fee on a $1k donation**](https://hyperknot.com/blog/github-sponsors-fee-bug/) · `235 pts` · *by hyperknot*
+- [**Danish nonprofit Facebook alternative passed its two-year user goal in two days**](https://maccus.fr/en/theta-danish-social-network/) · `228 pts` · *by qznc*
+- [**Cloudflare's forced withdrawal of 1.1.1.1 from Belgium**](https://blog.cloudflare.com/1111-withdrawal-from-belgium/) · `405 pts` · *by janee*
+- [**Apple tests locking iPhone apps over missed device payments**](https://geekspin.co/apple-tests-locking-iphone-apps-over-missed-device-payments/) · `83 pts` · *by walterbell*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**The Third Cup: 30 Seconds to Write, 3 Hours to Debug**](https://dev.to/thethirdcup/the-third-cup-30-seconds-to-write-3-hours-to-debug-32om) `#discuss` `#ai` `#productivity` · *by CatNight A*
-- [**The Third Cup: Our Stories, So Far**](https://dev.to/thethirdcup/the-third-cup-our-stories-so-far-4nfi) `#discuss` `#career` `#programming` · *by xulingfeng*
-- [**Why Your Date Formatter Will Silently Print 2026 in January 2027**](https://dev.to/johnnylemonny/why-your-date-formatter-will-silently-print-2026-in-january-2027-2dem) `#programming` `#debugging` `#java` · *by 𝗝𝗼𝗵𝗻*
-- [**What's the One Thing You Never Let AI Touch in Your Codebase?**](https://dev.to/harsh2644/whats-the-one-thing-you-never-let-ai-touch-in-your-codebase-ken) `#discuss` `#ai` `#programming` · *by Harsh *
+- [**Every Experiment Led Me Here**](https://dev.to/devengers/every-experiment-led-me-here-54mg) `#developers` `#learning` `#community` · *by Julien Avezou*
+- [**The 36 Stratagems: Beyond the Final Page**](https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0) `#discuss` `#programming` `#ai` · *by xulingfeng*
+- [**More Tests, Less Confidence: Unit Testing in the AI Age**](https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp) `#ai` `#testing` `#programming` · *by Daniel Balcarek*
+- [**Cozy Bytes 🍺 | Rust::How Long Can I Borrow Your Cat? 🐈🦀**](https://dev.to/necoz/cozy-bytes-rusthow-long-can-i-borrow-your-cat-405i) `#rust` `#learning` `#beginners` · *by nyaomaru*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $48,215.00 | 🟢 `+0.81%` |
-| **Ethereum** | `ETH` | $1,437.37 | 🔴 `-0.97%` |
-| **Solana** | `SOL` | $60.21 | 🔴 `-0.06%` |
-| **BNB** | `BNB` | $447.75 | 🔴 `-0.48%` |
+| **Bitcoin** | `BTC` | $48,198.00 | 🔴 `-2.82%` |
+| **Ethereum** | `ETH` | $1,472.47 | 🟢 `+0.04%` |
+| **Solana** | `SOL` | $59.95 | 🔴 `-3.01%` |
+| **BNB** | `BNB` | $447.53 | 🔴 `-2.05%` |
 
 ---
 
@@ -81,6 +74,7 @@ And use `cd -` to instantly flip between your current directory and the previous
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-10](digest/2026/12/2026-12-10.md)
 - 📄 [2026-12-09](digest/2026/12/2026-12-09.md)
 - 📄 [2026-12-08](digest/2026/12/2026-12-08.md)
 - 📄 [2026-12-07](digest/2026/12/2026-12-07.md)
@@ -95,7 +89,6 @@ And use `cd -` to instantly flip between your current directory and the previous
 - 📄 [2026-11-28](digest/2026/11/2026-11-28.md)
 - 📄 [2026-11-27](digest/2026/11/2026-11-27.md)
 - 📄 [2026-11-26](digest/2026/11/2026-11-26.md)
-- 📄 [2026-11-25](digest/2026/11/2026-11-25.md)
 
 </details>
 
