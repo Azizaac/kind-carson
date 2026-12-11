@@ -4,68 +4,78 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-10-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-11-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" Talk is cheap. Show me the code. "*  
-> — **Linus Torvalds**
+> *" Simplicity is prerequisite for reliability. "*  
+> — **Edsger W. Dijkstra**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-10`)
+## 📌 Latest Digest Snapshot (`2026-12-11`)
 
-### 💡 Today I Learned: Git Pro Tip
-#### Git Worktree: Work on Multiple Branches Without Stashing
+### 💡 Today I Learned: Python Optimization
+#### Use `__slots__` to Slash Memory Usage in Class Instances
 
-Instead of stashing uncommitted changes or cloning the repo multiple times when an urgent bugfix arrives, use `git worktree`:
-```bash
-git worktree add ../hotfix-branch hotfix
-# Now you have an isolated directory linked to the hotfix branch!
-# When done:
-git worktree remove ../hotfix-branch
+When creating millions of lightweight objects, Python dictionaries (`__dict__`) add massive memory overhead. Define `__slots__`:
+```python
+class Coordinate:
+    __slots__ = ('x', 'y')
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
 ```
-This saves tons of context switching and avoids messing up your working tree.
+This prevents dynamic attribute creation and can reduce memory footprint by up to **60-70%**.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**tiangolo/fastapi**](https://github.com/tiangolo/fastapi) (`Python` | **★ 75,000**)
-  > FastAPI framework, high performance, easy to learn, fast to code, ready for production
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 504,281**)
+  > A collective list of free APIs
 
-- ⭐ [**docker/compose**](https://github.com/docker/compose) (`Go` | **★ 33,000**)
-  > Define and run multi-container applications with Docker
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 496,307**)
+  > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
+
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,181**)
+  > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
+
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,623**)
+  > :books: Freely available programming books
+
+- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 396,005**)
+  > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
 ---
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**GitHub Sponsors took a $1k fee on a $1k donation**](https://hyperknot.com/blog/github-sponsors-fee-bug/) · `235 pts` · *by hyperknot*
-- [**Danish nonprofit Facebook alternative passed its two-year user goal in two days**](https://maccus.fr/en/theta-danish-social-network/) · `228 pts` · *by qznc*
-- [**Cloudflare's forced withdrawal of 1.1.1.1 from Belgium**](https://blog.cloudflare.com/1111-withdrawal-from-belgium/) · `405 pts` · *by janee*
-- [**Apple tests locking iPhone apps over missed device payments**](https://geekspin.co/apple-tests-locking-iphone-apps-over-missed-device-payments/) · `83 pts` · *by walterbell*
+- [**Whoops We All Relied on Microsoft and Got Burned Again**](https://matduggan.com/whoops-we-all-relied-on-microsoft-and-got-burned-again/) · `102 pts` · *by notfried*
+- [**Anthropic CEO Dario Amodei wants to destroy open LLMs through the TRACE Act**](https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants) · `264 pts` · *by theorchid*
+- [**Is your son an open source AI hacker?**](https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html) · `668 pts` · *by lxe*
+- [**DeepSeek weighs $250B IPO, filing by February**](https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/) · `210 pts` · *by ftchd*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**Every Experiment Led Me Here**](https://dev.to/devengers/every-experiment-led-me-here-54mg) `#developers` `#learning` `#community` · *by Julien Avezou*
-- [**The 36 Stratagems: Beyond the Final Page**](https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0) `#discuss` `#programming` `#ai` · *by xulingfeng*
-- [**More Tests, Less Confidence: Unit Testing in the AI Age**](https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp) `#ai` `#testing` `#programming` · *by Daniel Balcarek*
-- [**Cozy Bytes 🍺 | Rust::How Long Can I Borrow Your Cat? 🐈🦀**](https://dev.to/necoz/cozy-bytes-rusthow-long-can-i-borrow-your-cat-405i) `#rust` `#learning` `#beginners` · *by nyaomaru*
+- [**TypeScript Is Not Your Friend: The Illusion of Safety**](https://dev.to/sylwia-lask/typescript-is-not-your-friend-the-illusion-of-safety-5d58) `#typescript` `#javascript` `#webdev` · *by Sylwia Laskowska*
+- [**Congrats to the Presage SmartSpectra SDK Challenge Winners!**](https://dev.to/devteam/congrats-to-the-presage-smartspectra-sdk-challenge-winners-563b) `#presagechallenge` `#devchallenge` `#ai` · *by Jem*
+- [**Developer tool discovery is happening inside the agent**](https://blog.mlh.com/developer-tool-discovery-is-happening-inside-the-agent-1p73) `#devrel` `#ai` `#marketing` · *by Matthew Revell*
+- [**Losing a Hackathon Is Cheap: Study the Winners**](https://dev.to/dannwaneri/losing-a-hackathon-is-cheap-study-the-winners-25ig) `#hackathon` `#ai` `#devjournal` · *by Daniel Nwaneri*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $48,198.00 | 🔴 `-2.82%` |
-| **Ethereum** | `ETH` | $1,472.47 | 🟢 `+0.04%` |
-| **Solana** | `SOL` | $59.95 | 🔴 `-3.01%` |
-| **BNB** | `BNB` | $447.53 | 🔴 `-2.05%` |
+| **Bitcoin** | `BTC` | $46,693.00 | 🔴 `-2.97%` |
+| **Ethereum** | `ETH` | $1,448.12 | 🔴 `-1.61%` |
+| **Solana** | `SOL` | $57.25 | 🔴 `-4.87%` |
+| **BNB** | `BNB` | $442.31 | 🔴 `-1.40%` |
 
 ---
 
@@ -74,6 +84,7 @@ This saves tons of context switching and avoids messing up your working tree.
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-11](digest/2026/12/2026-12-11.md)
 - 📄 [2026-12-10](digest/2026/12/2026-12-10.md)
 - 📄 [2026-12-09](digest/2026/12/2026-12-09.md)
 - 📄 [2026-12-08](digest/2026/12/2026-12-08.md)
@@ -88,7 +99,6 @@ This saves tons of context switching and avoids messing up your working tree.
 - 📄 [2026-11-29](digest/2026/11/2026-11-29.md)
 - 📄 [2026-11-28](digest/2026/11/2026-11-28.md)
 - 📄 [2026-11-27](digest/2026/11/2026-11-27.md)
-- 📄 [2026-11-26](digest/2026/11/2026-11-26.md)
 
 </details>
 
