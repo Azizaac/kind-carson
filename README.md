@@ -4,51 +4,48 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-11-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-12-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" Simplicity is prerequisite for reliability. "*  
-> — **Edsger W. Dijkstra**
+> *" Any fool can write code that a computer can understand. Good programmers write code that humans can understand. "*  
+> — **Martin Fowler**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-11`)
+## 📌 Latest Digest Snapshot (`2026-12-12`)
 
-### 💡 Today I Learned: Python Optimization
-#### Use `__slots__` to Slash Memory Usage in Class Instances
+### 💡 Today I Learned: Linux & DevOps
+#### Inspect Open Network Ports Without Installing `netstat`
 
-When creating millions of lightweight objects, Python dictionaries (`__dict__`) add massive memory overhead. Define `__slots__`:
-```python
-class Coordinate:
-    __slots__ = ('x', 'y')
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
+On modern Linux distributions, `ss` is the modern replacement for deprecated `netstat`:
+```bash
+# -t (TCP), -u (UDP), -l (Listening), -p (Process), -n (Numeric ports)
+sudo ss -tulpn
 ```
-This prevents dynamic attribute creation and can reduce memory footprint by up to **60-70%**.
+It is much faster than `netstat` because it reads socket stats directly from kernel space via netlink.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 504,281**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 504,448**)
   > A collective list of free APIs
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 496,307**)
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 497,093**)
   > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,181**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,186**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,623**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,678**)
   > :books: Freely available programming books
 
-- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 396,005**)
+- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 396,039**)
   > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
@@ -56,26 +53,26 @@ This prevents dynamic attribute creation and can reduce memory footprint by up t
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**Whoops We All Relied on Microsoft and Got Burned Again**](https://matduggan.com/whoops-we-all-relied-on-microsoft-and-got-burned-again/) · `102 pts` · *by notfried*
-- [**Anthropic CEO Dario Amodei wants to destroy open LLMs through the TRACE Act**](https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants) · `264 pts` · *by theorchid*
-- [**Is your son an open source AI hacker?**](https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html) · `668 pts` · *by lxe*
-- [**DeepSeek weighs $250B IPO, filing by February**](https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/) · `210 pts` · *by ftchd*
+- [**Search smuggling: AI rigs its research to prove its point**](https://www.danshapiro.com/blog/2026/12/search-smuggling/) · `290 pts` · *by LatentFox*
+- [**GPT-6.3 Astra**](https://openai.com/index/introducing-gpt-6-3-astra/) · `1544 pts` · *by sfkgtbor*
+- [**Apple Store Employees Sign Customers Up for Auto-Renewing Trial Without Consent**](https://consumerrights.wiki/w/Apple_Store_subscription_trial_sign-ups) · `57 pts` · *by DeepLogin*
+- [**Show HN: Building a Peer to Peer "Internet"**](https://github.com/plainprince/pwb) · `39 pts` · *by plainprince*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**TypeScript Is Not Your Friend: The Illusion of Safety**](https://dev.to/sylwia-lask/typescript-is-not-your-friend-the-illusion-of-safety-5d58) `#typescript` `#javascript` `#webdev` · *by Sylwia Laskowska*
-- [**Congrats to the Presage SmartSpectra SDK Challenge Winners!**](https://dev.to/devteam/congrats-to-the-presage-smartspectra-sdk-challenge-winners-563b) `#presagechallenge` `#devchallenge` `#ai` · *by Jem*
-- [**Developer tool discovery is happening inside the agent**](https://blog.mlh.com/developer-tool-discovery-is-happening-inside-the-agent-1p73) `#devrel` `#ai` `#marketing` · *by Matthew Revell*
-- [**Losing a Hackathon Is Cheap: Study the Winners**](https://dev.to/dannwaneri/losing-a-hackathon-is-cheap-study-the-winners-25ig) `#hackathon` `#ai` `#devjournal` · *by Daniel Nwaneri*
+- [**Gemma 4 E2B on an Intel Iris Xe Laptop at Every Power Profile**](https://dev.to/gde/gemma-4-e2b-on-an-intel-iris-xe-laptop-at-every-power-profile-1lo2) `#gemma` `#intel` `#vulkan` · *by xbill*
+- [**My two DEV badges won’t stop fighting 🥺 Which one is YOUR favourite?**](https://dev.to/akhourianmolkumar/my-two-dev-badges-wont-stop-fighting-which-one-is-your-favourite-1g3k) `#discuss` `#beginners` `#python` · *by Akhouri Anmol Kumar*
+- [**Littlewick: the pixel town that lives behind my windows**](https://dev.to/cloudwerx/littlewick-the-pixel-town-that-lives-behind-my-windows-1gpp) `#linux` `#javascript` `#shaders` · *by CLOUDWERX LAB*
+- [**The Café's Happy Hour Happened Twice. Then It Didn't Happen at All**](https://dev.to/thethirdcup/the-cafes-happy-hour-happened-twice-then-it-didnt-happen-at-all-4d12) `#javascript` `#webdev` `#testing` · *by Shubhra Pokhariya*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $46,693.00 | 🔴 `-2.97%` |
-| **Ethereum** | `ETH` | $1,448.12 | 🔴 `-1.61%` |
-| **Solana** | `SOL` | $57.25 | 🔴 `-4.87%` |
-| **BNB** | `BNB` | $442.31 | 🔴 `-1.40%` |
+| **Bitcoin** | `BTC` | $47,815.00 | 🟢 `+2.37%` |
+| **Ethereum** | `ETH` | $1,467.06 | 🟢 `+1.26%` |
+| **Solana** | `SOL` | $57.93 | 🟢 `+1.19%` |
+| **BNB** | `BNB` | $450.57 | 🟢 `+1.86%` |
 
 ---
 
@@ -84,6 +81,7 @@ This prevents dynamic attribute creation and can reduce memory footprint by up t
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-12](digest/2026/12/2026-12-12.md)
 - 📄 [2026-12-11](digest/2026/12/2026-12-11.md)
 - 📄 [2026-12-10](digest/2026/12/2026-12-10.md)
 - 📄 [2026-12-09](digest/2026/12/2026-12-09.md)
@@ -98,7 +96,6 @@ This prevents dynamic attribute creation and can reduce memory footprint by up t
 - 📄 [2026-11-30](digest/2026/11/2026-11-30.md)
 - 📄 [2026-11-29](digest/2026/11/2026-11-29.md)
 - 📄 [2026-11-28](digest/2026/11/2026-11-28.md)
-- 📄 [2026-11-27](digest/2026/11/2026-11-27.md)
 
 </details>
 
