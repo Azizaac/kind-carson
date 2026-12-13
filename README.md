@@ -4,48 +4,52 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-12-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-13-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" Any fool can write code that a computer can understand. Good programmers write code that humans can understand. "*  
-> — **Martin Fowler**
+> *" First, solve the problem. Then, write the code. "*  
+> — **John Johnson**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-12`)
+## 📌 Latest Digest Snapshot (`2026-12-13`)
 
-### 💡 Today I Learned: Linux & DevOps
-#### Inspect Open Network Ports Without Installing `netstat`
+### 💡 Today I Learned: Database & SQL
+#### Avoid `OFFSET` for Large Pagination (Keyset / Cursor Pagination)
 
-On modern Linux distributions, `ss` is the modern replacement for deprecated `netstat`:
-```bash
-# -t (TCP), -u (UDP), -l (Listening), -p (Process), -n (Numeric ports)
-sudo ss -tulpn
+`LIMIT 20 OFFSET 100000` forces the database engine to scan 100,020 rows and discard the first 100,000, causing severe I/O bottlenecks.
+Instead, use **Keyset Pagination (Seek method)**:
+```sql
+SELECT id, title, created_at 
+FROM posts 
+WHERE id > 100000 
+ORDER BY id ASC 
+LIMIT 20;
 ```
-It is much faster than `netstat` because it reads socket stats directly from kernel space via netlink.
+This utilizes the B-Tree primary index directly in O(log N) lookup time.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 504,448**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 504,598**)
   > A collective list of free APIs
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 497,093**)
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 497,895**)
   > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,186**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,218**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,678**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,721**)
   > :books: Freely available programming books
 
-- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 396,039**)
+- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 396,093**)
   > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
@@ -53,26 +57,26 @@ It is much faster than `netstat` because it reads socket stats directly from ker
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**Search smuggling: AI rigs its research to prove its point**](https://www.danshapiro.com/blog/2026/12/search-smuggling/) · `290 pts` · *by LatentFox*
-- [**GPT-6.3 Astra**](https://openai.com/index/introducing-gpt-6-3-astra/) · `1544 pts` · *by sfkgtbor*
-- [**Apple Store Employees Sign Customers Up for Auto-Renewing Trial Without Consent**](https://consumerrights.wiki/w/Apple_Store_subscription_trial_sign-ups) · `57 pts` · *by DeepLogin*
-- [**Show HN: Building a Peer to Peer "Internet"**](https://github.com/plainprince/pwb) · `39 pts` · *by plainprince*
+- [**Ask HN: What are you optimistic about?**](https://news.ycombinator.com/item?id=50872798) · `166 pts` · *by joddystreet*
+- [**Memory safe C and C++, checked at compile time**](https://safe-c-project.github.io/) · `190 pts` · *by rurban*
+- [**I found re-used images in Alzheimer's papers**](https://science.caseyhandmer.com/alzheimers/) · `556 pts` · *by momentmaker*
+- [**Ace Music V1 Flash: Local open weight text to song**](https://github.com/ACE-Music/ACE-Music-V1-Flash) · `28 pts` · *by rawsyn*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**Gemma 4 E2B on an Intel Iris Xe Laptop at Every Power Profile**](https://dev.to/gde/gemma-4-e2b-on-an-intel-iris-xe-laptop-at-every-power-profile-1lo2) `#gemma` `#intel` `#vulkan` · *by xbill*
-- [**My two DEV badges won’t stop fighting 🥺 Which one is YOUR favourite?**](https://dev.to/akhourianmolkumar/my-two-dev-badges-wont-stop-fighting-which-one-is-your-favourite-1g3k) `#discuss` `#beginners` `#python` · *by Akhouri Anmol Kumar*
-- [**Littlewick: the pixel town that lives behind my windows**](https://dev.to/cloudwerx/littlewick-the-pixel-town-that-lives-behind-my-windows-1gpp) `#linux` `#javascript` `#shaders` · *by CLOUDWERX LAB*
-- [**The Café's Happy Hour Happened Twice. Then It Didn't Happen at All**](https://dev.to/thethirdcup/the-cafes-happy-hour-happened-twice-then-it-didnt-happen-at-all-4d12) `#javascript` `#webdev` `#testing` · *by Shubhra Pokhariya*
+- [**The Keynote Had Me at Hello**](https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk) `#ai` `#google` `#agents` · *by Earl Grey*
+- [**NeurIPS 2026: 10 Papers Worth Your Time (and What the Conference Was Really About)**](https://dev.to/amananandrai/neurips-2026-10-papers-worth-your-time-and-what-the-conference-was-really-about-3mmk) `#ai` `#machinelearning` `#deeplearning` · *by amananandrai*
+- [**I made Claude play chess against Claude and one of them trapped its own king**](https://dev.to/hanzla/i-made-claude-play-chess-against-claude-and-one-of-them-trapped-its-own-king-c5k) `#discuss` `#claude` `#agents` · *by Hanzla Baig*
+- [**The ADK Hello World on Gemma 4, From a 4 GB Laptop GPU**](https://dev.to/gde/the-adk-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu-5a4o) `#gemma` `#adk` `#llamacpp` · *by xbill*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $47,815.00 | 🟢 `+2.37%` |
-| **Ethereum** | `ETH` | $1,467.06 | 🟢 `+1.26%` |
-| **Solana** | `SOL` | $57.93 | 🟢 `+1.19%` |
-| **BNB** | `BNB` | $450.57 | 🟢 `+1.86%` |
+| **Bitcoin** | `BTC` | $47,662.00 | 🔴 `-0.08%` |
+| **Ethereum** | `ETH` | $1,475.98 | 🟢 `+0.79%` |
+| **Solana** | `SOL` | $57.65 | 🔴 `-0.71%` |
+| **BNB** | `BNB` | $451.41 | 🟢 `+0.32%` |
 
 ---
 
@@ -81,6 +85,7 @@ It is much faster than `netstat` because it reads socket stats directly from ker
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-13](digest/2026/12/2026-12-13.md)
 - 📄 [2026-12-12](digest/2026/12/2026-12-12.md)
 - 📄 [2026-12-11](digest/2026/12/2026-12-11.md)
 - 📄 [2026-12-10](digest/2026/12/2026-12-10.md)
@@ -95,7 +100,6 @@ It is much faster than `netstat` because it reads socket stats directly from ker
 - 📄 [2026-12-01](digest/2026/12/2026-12-01.md)
 - 📄 [2026-11-30](digest/2026/11/2026-11-30.md)
 - 📄 [2026-11-29](digest/2026/11/2026-11-29.md)
-- 📄 [2026-11-28](digest/2026/11/2026-11-28.md)
 
 </details>
 
