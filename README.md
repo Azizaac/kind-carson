@@ -4,52 +4,56 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-13-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-14-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" First, solve the problem. Then, write the code. "*  
-> — **John Johnson**
+> *" Make it work, make it right, make it fast. "*  
+> — **Kent Beck**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-13`)
+## 📌 Latest Digest Snapshot (`2026-12-14`)
 
-### 💡 Today I Learned: Database & SQL
-#### Avoid `OFFSET` for Large Pagination (Keyset / Cursor Pagination)
+### 💡 Today I Learned: Docker Best Practices
+#### Use Multi-Stage Builds to Minimize Image Attack Surface
 
-`LIMIT 20 OFFSET 100000` forces the database engine to scan 100,020 rows and discard the first 100,000, causing severe I/O bottlenecks.
-Instead, use **Keyset Pagination (Seek method)**:
-```sql
-SELECT id, title, created_at 
-FROM posts 
-WHERE id > 100000 
-ORDER BY id ASC 
-LIMIT 20;
+Never ship compilers, build tools, or source code caches into production containers:
+```dockerfile
+# Stage 1: Build
+FROM golang:1.22-alpine AS builder
+WORKDIR /app
+COPY . .
+RUN go build -ldflags="-s -w" -o server .
+
+# Stage 2: Minimal Runtime
+FROM scratch
+COPY --from=builder /app/server /server
+ENTRYPOINT ["/server"]
 ```
-This utilizes the B-Tree primary index directly in O(log N) lookup time.
+Result: Image shrinks from 800MB+ to under 15MB with minimal CVE vulnerabilities.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 504,598**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 504,759**)
   > A collective list of free APIs
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 497,895**)
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 499,012**)
   > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,218**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,243**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,721**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,769**)
   > :books: Freely available programming books
 
-- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 396,093**)
+- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 396,146**)
   > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
@@ -57,26 +61,26 @@ This utilizes the B-Tree primary index directly in O(log N) lookup time.
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**Ask HN: What are you optimistic about?**](https://news.ycombinator.com/item?id=50872798) · `166 pts` · *by joddystreet*
-- [**Memory safe C and C++, checked at compile time**](https://safe-c-project.github.io/) · `190 pts` · *by rurban*
-- [**I found re-used images in Alzheimer's papers**](https://science.caseyhandmer.com/alzheimers/) · `556 pts` · *by momentmaker*
-- [**Ace Music V1 Flash: Local open weight text to song**](https://github.com/ACE-Music/ACE-Music-V1-Flash) · `28 pts` · *by rawsyn*
+- [**GitHub Sponsors is still not paying thousands of dollars to open source devs**](https://tadhglewis.dev/github-sponsors-not-paid/) · `108 pts` · *by tadhglewis*
+- [**Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log**](https://github.com/google-antigravity/antigravity-cli/issues/1641) · `63 pts` · *by paulgdp*
+- [**Advent of NT4**](https://movq.de/blog/postings/2026-12-12/0/POSTING-en.html) · `21 pts` · *by PortableCode*
+- [**I’m leaving Canonical and planning to support open source software in Namibia**](https://vurt.org/articles/leaving-canonical/) · `514 pts` · *by lumpa*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**The Keynote Had Me at Hello**](https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk) `#ai` `#google` `#agents` · *by Earl Grey*
-- [**NeurIPS 2026: 10 Papers Worth Your Time (and What the Conference Was Really About)**](https://dev.to/amananandrai/neurips-2026-10-papers-worth-your-time-and-what-the-conference-was-really-about-3mmk) `#ai` `#machinelearning` `#deeplearning` · *by amananandrai*
-- [**I made Claude play chess against Claude and one of them trapped its own king**](https://dev.to/hanzla/i-made-claude-play-chess-against-claude-and-one-of-them-trapped-its-own-king-c5k) `#discuss` `#claude` `#agents` · *by Hanzla Baig*
-- [**The ADK Hello World on Gemma 4, From a 4 GB Laptop GPU**](https://dev.to/gde/the-adk-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu-5a4o) `#gemma` `#adk` `#llamacpp` · *by xbill*
+- [**OSS Potluck Party Winner Is... 🏆🐈**](https://dev.to/necoz/oss-potluck-party-winner-is-2i91) `#necoz` `#opensource` `#community` · *by nyaomaru*
+- [**🐾 DEV Pet Corner #10: Show Us Your Pets!**](https://dev.to/hemapriya_kanagala/dev-pet-corner-10-show-us-your-pets-2l1g) `#discuss` `#community` `#watercooler` · *by Hemapriya Kanagala*
+- [**I Just Wanted a Browser Translator That Felt Right ☕**](https://dev.to/thethirdcup/i-just-wanted-a-browser-translator-that-felt-right-4dki) `#discuss` `#ai` `#programming` · *by xulingfeng*
+- [**Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers**](https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30) `#blender` `#ai` `#devops` · *by Athreya aka Maneshwar*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $47,662.00 | 🔴 `-0.08%` |
-| **Ethereum** | `ETH` | $1,475.98 | 🟢 `+0.79%` |
-| **Solana** | `SOL` | $57.65 | 🔴 `-0.71%` |
-| **BNB** | `BNB` | $451.41 | 🟢 `+0.32%` |
+| **Bitcoin** | `BTC` | $46,785.00 | 🔴 `-1.78%` |
+| **Ethereum** | `ETH` | $1,450.76 | 🔴 `-1.23%` |
+| **Solana** | `SOL` | $57.12 | 🔴 `-0.21%` |
+| **BNB** | `BNB` | $445.81 | 🔴 `-0.83%` |
 
 ---
 
@@ -85,6 +89,7 @@ This utilizes the B-Tree primary index directly in O(log N) lookup time.
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-14](digest/2026/12/2026-12-14.md)
 - 📄 [2026-12-13](digest/2026/12/2026-12-13.md)
 - 📄 [2026-12-12](digest/2026/12/2026-12-12.md)
 - 📄 [2026-12-11](digest/2026/12/2026-12-11.md)
@@ -99,7 +104,6 @@ This utilizes the B-Tree primary index directly in O(log N) lookup time.
 - 📄 [2026-12-02](digest/2026/12/2026-12-02.md)
 - 📄 [2026-12-01](digest/2026/12/2026-12-01.md)
 - 📄 [2026-11-30](digest/2026/11/2026-11-30.md)
-- 📄 [2026-11-29](digest/2026/11/2026-11-29.md)
 
 </details>
 
