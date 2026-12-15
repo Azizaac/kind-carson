@@ -4,56 +4,47 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-14-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-15-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" Make it work, make it right, make it fast. "*  
-> — **Kent Beck**
+> *" Premature optimization is the root of all evil. "*  
+> — **Donald Knuth**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-14`)
+## 📌 Latest Digest Snapshot (`2026-12-15`)
 
-### 💡 Today I Learned: Docker Best Practices
-#### Use Multi-Stage Builds to Minimize Image Attack Surface
+### 💡 Today I Learned: Architecture & API
+#### Design Idempotent APIs with `Idempotency-Key`
 
-Never ship compilers, build tools, or source code caches into production containers:
-```dockerfile
-# Stage 1: Build
-FROM golang:1.22-alpine AS builder
-WORKDIR /app
-COPY . .
-RUN go build -ldflags="-s -w" -o server .
-
-# Stage 2: Minimal Runtime
-FROM scratch
-COPY --from=builder /app/server /server
-ENTRYPOINT ["/server"]
-```
-Result: Image shrinks from 800MB+ to under 15MB with minimal CVE vulnerabilities.
+Payment gateways and state-mutating POST endpoints must prevent duplicate execution due to client retries or network drops.
+Accept a client-generated UUID in the `Idempotency-Key` header:
+1. Cache the request status in Redis: `SET key uuid NX EX 86400`.
+2. If key exists, return the cached previous response immediately.
+3. If new, process the request, store the response in Redis, and return.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 504,759**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 504,984**)
   > A collective list of free APIs
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 499,012**)
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 500,354**)
   > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,243**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,271**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,769**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,827**)
   > :books: Freely available programming books
 
-- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 396,146**)
+- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 396,245**)
   > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
@@ -61,26 +52,26 @@ Result: Image shrinks from 800MB+ to under 15MB with minimal CVE vulnerabilities
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**GitHub Sponsors is still not paying thousands of dollars to open source devs**](https://tadhglewis.dev/github-sponsors-not-paid/) · `108 pts` · *by tadhglewis*
-- [**Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log**](https://github.com/google-antigravity/antigravity-cli/issues/1641) · `63 pts` · *by paulgdp*
-- [**Advent of NT4**](https://movq.de/blog/postings/2026-12-12/0/POSTING-en.html) · `21 pts` · *by PortableCode*
-- [**I’m leaving Canonical and planning to support open source software in Namibia**](https://vurt.org/articles/leaving-canonical/) · `514 pts` · *by lumpa*
+- [**Researcher releases iOS zero-day after no response from Apple**](https://github.com/lostfnm/hotd0g) · `717 pts` · *by edent*
+- [**Fibmalloc, the new fastest general-purpose memory allocator**](https://github.com/rfgplk/fibmalloc) · `38 pts` · *by rfgplk*
+- [**Ask HN: How do I stop getting dumber**](https://news.ycombinator.com/item?id=50906074) · `233 pts` · *by akapadia4*
+- [**ZRuby: A Ruby Implementation in Zig**](https://github.com/tenderlove/zruby) · `71 pts` · *by ksec*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**OSS Potluck Party Winner Is... 🏆🐈**](https://dev.to/necoz/oss-potluck-party-winner-is-2i91) `#necoz` `#opensource` `#community` · *by nyaomaru*
-- [**🐾 DEV Pet Corner #10: Show Us Your Pets!**](https://dev.to/hemapriya_kanagala/dev-pet-corner-10-show-us-your-pets-2l1g) `#discuss` `#community` `#watercooler` · *by Hemapriya Kanagala*
-- [**I Just Wanted a Browser Translator That Felt Right ☕**](https://dev.to/thethirdcup/i-just-wanted-a-browser-translator-that-felt-right-4dki) `#discuss` `#ai` `#programming` · *by xulingfeng*
-- [**Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers**](https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30) `#blender` `#ai` `#devops` · *by Athreya aka Maneshwar*
+- [**Nobody Talks About the Boring Parts of Being a Developer**](https://dev.to/thethirdcup/nobody-talks-about-the-boring-parts-of-being-a-developer-fk3) `#programming` `#discuss` `#webdev` · *by Hadil Ben Abdallah*
+- [**Top 7 Featured DEV Posts of the Week**](https://dev.to/devteam/top-7-featured-dev-posts-of-the-week-3d91) `#top7` `#discuss` · *by Jem*
+- [**📚 Year-End Book Exchange: Share the Books You Love!**](https://dev.to/hemapriya_kanagala/year-end-book-exchange-share-the-books-you-love-c4d) `#discuss` `#community` `#watercooler` · *by Hemapriya Kanagala*
+- [**I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.**](https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl) `#aws` `#security` `#ai` · *by Sarvar Nadaf*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $46,785.00 | 🔴 `-1.78%` |
-| **Ethereum** | `ETH` | $1,450.76 | 🔴 `-1.23%` |
-| **Solana** | `SOL` | $57.12 | 🔴 `-0.21%` |
-| **BNB** | `BNB` | $445.81 | 🔴 `-0.83%` |
+| **Bitcoin** | `BTC` | $45,634.00 | 🔴 `-1.86%` |
+| **Ethereum** | `ETH` | $1,411.89 | 🔴 `-1.87%` |
+| **Solana** | `SOL` | $56.26 | 🔴 `-0.79%` |
+| **BNB** | `BNB` | $437.53 | 🔴 `-1.16%` |
 
 ---
 
@@ -89,6 +80,7 @@ Result: Image shrinks from 800MB+ to under 15MB with minimal CVE vulnerabilities
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-15](digest/2026/12/2026-12-15.md)
 - 📄 [2026-12-14](digest/2026/12/2026-12-14.md)
 - 📄 [2026-12-13](digest/2026/12/2026-12-13.md)
 - 📄 [2026-12-12](digest/2026/12/2026-12-12.md)
@@ -103,7 +95,6 @@ Result: Image shrinks from 800MB+ to under 15MB with minimal CVE vulnerabilities
 - 📄 [2026-12-03](digest/2026/12/2026-12-03.md)
 - 📄 [2026-12-02](digest/2026/12/2026-12-02.md)
 - 📄 [2026-12-01](digest/2026/12/2026-12-01.md)
-- 📄 [2026-11-30](digest/2026/11/2026-11-30.md)
 
 </details>
 
