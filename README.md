@@ -4,48 +4,50 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-17-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-18-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" The best code is no code at all. "*  
-> — **Jeff Atwood**
+> *" Talk is cheap. Show me the code. "*  
+> — **Linus Torvalds**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-17`)
+## 📌 Latest Digest Snapshot (`2026-12-18`)
 
-### 💡 Today I Learned: Terminal Productivity
-#### Quick File Backup & Directory Jumping in Bash
+### 💡 Today I Learned: Git Pro Tip
+#### Git Worktree: Work on Multiple Branches Without Stashing
 
-Use brace expansion for quick file backups without retyping:
+Instead of stashing uncommitted changes or cloning the repo multiple times when an urgent bugfix arrives, use `git worktree`:
 ```bash
-cp /etc/nginx/nginx.conf{,.backup}
-# Expands to: cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.backup
+git worktree add ../hotfix-branch hotfix
+# Now you have an isolated directory linked to the hotfix branch!
+# When done:
+git worktree remove ../hotfix-branch
 ```
-And use `cd -` to instantly flip between your current directory and the previous one.
+This saves tons of context switching and avoids messing up your working tree.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 505,199**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 505,322**)
   > A collective list of free APIs
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 501,999**)
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 503,072**)
   > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,317**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,350**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,905**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 403,951**)
   > :books: Freely available programming books
 
-- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 396,330**)
+- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 396,378**)
   > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
@@ -53,26 +55,26 @@ And use `cd -` to instantly flip between your current directory and the previous
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving**](https://news.ycombinator.com/item?id=50927980) · `773 pts` · *by slopinthebag*
-- [**The end of Anna's Archive**](https://annas-archive.gl/) · `2634 pts` · *by jarboot*
-- [**Own Your Phone**](https://www.ownyourphone.org/) · `842 pts` · *by todsacerdoti*
-- [**Linux privilege escalation on every kernel from v4.20**](https://seclists.org/oss-sec/2026/q4/1214) · `212 pts` · *by MarcScott*
+- [**Mistral 5 Nano and Flash**](https://mistral.ai/news/mistral-5/) · `1077 pts` · *by terramex*
+- [**Bill C-22's passage is a generational mistake**](https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake) · `1336 pts` · *by laurex*
+- [**Gmail "Send as" for third-party accounts is staying**](https://support.google.com/mail/answer/17101213?hl=en) · `105 pts` · *by nreece*
+- [**Keycloak authentication bypass/account takeover vulnerability**](https://nvd.nist.gov/vuln/detail/cve-2026-127227) · `304 pts` · *by mahmoudimus*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**The Third Cup Has a New Door: Now on GitHub ☕**](https://dev.to/thethirdcup/the-third-cup-has-a-new-door-now-on-github-30he) `#discuss` `#programming` `#community` · *by xulingfeng*
-- [**What Happens When 1,000 People Show Up?**](https://dev.to/codenewbie/what-happens-when-1000-people-show-up-1a5m) `#codenewbie` `#webperf` `#podcast` · *by Lauren Lee👩🏼‍💻*
-- [**I Hit 10,000 Followers and 50,000 Reads! 🎉**](https://dev.to/akhourianmolkumar/i-hit-10000-followers-and-50000-reads-4pa0) `#community` `#motivation` `#beginners` · *by Akhouri Anmol Kumar*
-- [**Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)**](https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2) `#ai` `#mcp` `#agents` · *by Sylwia Laskowska*
+- [**Vanishing Into a Meme Blog, Coming Out With a Career: My DEV Origin Story**](https://dev.to/devengers/vanishing-into-a-meme-blog-coming-out-with-a-career-my-dev-origin-story-lmf) `#devengers` `#devjournal` `#community` · *by Dhruv Jani*
+- [**The Third Cup: Less Is More**](https://dev.to/thethirdcup/the-third-cup-less-is-more-2005) `#discuss` `#ai` `#programming` · *by xulingfeng*
+- [**How SynthID hides a watermark in AI text (and why it skips code)**](https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d) `#ai` `#gemini` `#machinelearning` · *by Tilde A. Thurium*
+- [**Sky Wishes 2027**](https://dev.to/star123/sky-wishes-2027-1a1g) `#community` `#discuss` `#devto` · *by Sᴛᴀʀ⭐*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $45,022.00 | 🟢 `+0.11%` |
-| **Ethereum** | `ETH` | $1,396.29 | 🔴 `-0.61%` |
-| **Solana** | `SOL` | $55.56 | 🔴 `-0.60%` |
-| **BNB** | `BNB` | $433.86 | 🟢 `+0.02%` |
+| **Bitcoin** | `BTC` | $44,698.00 | 🔴 `-0.81%` |
+| **Ethereum** | `ETH` | $1,426.93 | 🟢 `+2.26%` |
+| **Solana** | `SOL` | $55.53 | 🟢 `+0.25%` |
+| **BNB** | `BNB` | $433.15 | 🔴 `-0.19%` |
 
 ---
 
@@ -81,6 +83,7 @@ And use `cd -` to instantly flip between your current directory and the previous
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-18](digest/2026/12/2026-12-18.md)
 - 📄 [2026-12-17](digest/2026/12/2026-12-17.md)
 - 📄 [2026-12-16](digest/2026/12/2026-12-16.md)
 - 📄 [2026-12-15](digest/2026/12/2026-12-15.md)
@@ -95,7 +98,6 @@ And use `cd -` to instantly flip between your current directory and the previous
 - 📄 [2026-12-06](digest/2026/12/2026-12-06.md)
 - 📄 [2026-12-05](digest/2026/12/2026-12-05.md)
 - 📄 [2026-12-04](digest/2026/12/2026-12-04.md)
-- 📄 [2026-12-03](digest/2026/12/2026-12-03.md)
 
 </details>
 
