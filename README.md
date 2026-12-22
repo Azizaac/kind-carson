@@ -4,79 +4,83 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-21-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-22-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" First, solve the problem. Then, write the code. "*  
-> — **John Johnson**
+> *" Make it work, make it right, make it fast. "*  
+> — **Kent Beck**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-21`)
+## 📌 Latest Digest Snapshot (`2026-12-22`)
 
-### 💡 Today I Learned: Database & SQL
-#### Avoid `OFFSET` for Large Pagination (Keyset / Cursor Pagination)
+### 💡 Today I Learned: Docker Best Practices
+#### Use Multi-Stage Builds to Minimize Image Attack Surface
 
-`LIMIT 20 OFFSET 100000` forces the database engine to scan 100,020 rows and discard the first 100,000, causing severe I/O bottlenecks.
-Instead, use **Keyset Pagination (Seek method)**:
-```sql
-SELECT id, title, created_at 
-FROM posts 
-WHERE id > 100000 
-ORDER BY id ASC 
-LIMIT 20;
+Never ship compilers, build tools, or source code caches into production containers:
+```dockerfile
+# Stage 1: Build
+FROM golang:1.22-alpine AS builder
+WORKDIR /app
+COPY . .
+RUN go build -ldflags="-s -w" -o server .
+
+# Stage 2: Minimal Runtime
+FROM scratch
+COPY --from=builder /app/server /server
+ENTRYPOINT ["/server"]
 ```
-This utilizes the B-Tree primary index directly in O(log N) lookup time.
+Result: Image shrinks from 800MB+ to under 15MB with minimal CVE vulnerabilities.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 505,793**)
+- ⭐ [**codecrafters-io/build-your-own-x**](https://github.com/codecrafters-io/build-your-own-x) (`Markdown` | **★ 570,425**)
+  > Master programming by recreating your favorite technologies from scratch.
+
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 506,995**)
   > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
 
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 505,692**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 505,860**)
   > A collective list of free APIs
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,429**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,465**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 404,040**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 404,132**)
   > :books: Freely available programming books
-
-- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 396,535**)
-  > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
 ---
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**Goodbye, Anthropic**](https://verne.sh/goodbye-anthropic/) · `494 pts` · *by v_e_r_n_e*
-- [**Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography**](https://danclark.org/blog/anthropic-verified-ai-guardrails) · `253 pts` · *by zanek*
-- [**EY study: 58% employees say checking the output of AI agents takes more effort**](https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned) · `64 pts` · *by nreece*
-- [**Multiple Bangladeshi banks suspend digital services to address cyberattack risks**](https://www.tbsnews.net/economy/banking/multiple-banks-suspend-digital-services-address-cyberattack-risks-1638661) · `17 pts` · *by el_io*
+- [**"I can't give you that tokenizer"**](https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1) · `1411 pts` · *by ubutler*
+- [**Kimi K3.2 Flash**](https://www.kimi.ai/blog/kimi-k3-2-flash) · `339 pts` · *by tocariimaa*
+- [**Sitting Congress members have ties to Anthropic**](https://kevinnbass.github.io/anthropic-network-money-congress/) · `166 pts` · *by Lockal*
+- [**DeepSeek prices may be causing Anthropic to influence government regulations**](https://mutable.cc/blog/deepseek-is-crushing-anthropic/) · `296 pts` · *by 0xbadcafebee*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**🐾 DEV Pet Corner #11: Show Us Your Pets!**](https://dev.to/hemapriya_kanagala/dev-pet-corner-11-show-us-your-pets-1mn5) `#discuss` `#community` `#watercooler` · *by Hemapriya Kanagala*
-- [**I got tired of my AI chatbot either knowing too much or too little about my project**](https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf) `#ai` `#productivity` `#programming` · *by EffessDev*
-- [**5 tools that helped me stop reaching for my phone between builds**](https://dev.to/james_anderson_h/5-tools-that-helped-me-stop-reaching-for-my-phone-between-builds-fal) `#productivity` `#mentalhealth` `#career` · *by James Anderson*
-- [**Why 90% of Side Projects Die in localhost:3000 (And How to Actually Ship)**](https://dev.to/necoz/why-90-of-side-projects-die-in-localhost3000-and-how-to-actually-ship-5b4h) `#productivity` `#programming` `#tutorial` · *by Pratyush Ranjan Roul*
+- [**I'm going on parental leave**](https://dev.to/ben/im-going-on-parental-leave-41kg) `#devjournal` `#news` `#watercooler` · *by Ben Halpern*
+- [**The worst advice juniors get is "just build something"**](https://dev.to/maame-codes/the-worst-advice-juniors-get-is-just-build-something-465m) `#discuss` `#beginners` `#career` · *by Maame Afua A. P. Fordjour *
+- [**12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language**](https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h) `#ai` `#webdev` `#programming` · *by Varshith V Hegde*
+- [**music monday**](https://dev.to/star123/music-monday-7be) `#music` `#necoz` · *by Sᴛᴀʀ⭐*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $45,527.00 | 🔴 `-1.92%` |
-| **Ethereum** | `ETH` | $1,503.91 | 🔴 `-2.75%` |
-| **Solana** | `SOL` | $58.99 | 🔴 `-0.53%` |
-| **BNB** | `BNB` | $444.72 | 🔴 `-1.08%` |
+| **Bitcoin** | `BTC` | $44,893.00 | 🔴 `-1.48%` |
+| **Ethereum** | `ETH` | $1,466.05 | 🔴 `-2.70%` |
+| **Solana** | `SOL` | $56.95 | 🔴 `-3.46%` |
+| **BNB** | `BNB` | $438.84 | 🔴 `-1.18%` |
 
 ---
 
@@ -85,6 +89,7 @@ This utilizes the B-Tree primary index directly in O(log N) lookup time.
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-22](digest/2026/12/2026-12-22.md)
 - 📄 [2026-12-21](digest/2026/12/2026-12-21.md)
 - 📄 [2026-12-20](digest/2026/12/2026-12-20.md)
 - 📄 [2026-12-19](digest/2026/12/2026-12-19.md)
@@ -99,7 +104,6 @@ This utilizes the B-Tree primary index directly in O(log N) lookup time.
 - 📄 [2026-12-10](digest/2026/12/2026-12-10.md)
 - 📄 [2026-12-09](digest/2026/12/2026-12-09.md)
 - 📄 [2026-12-08](digest/2026/12/2026-12-08.md)
-- 📄 [2026-12-07](digest/2026/12/2026-12-07.md)
 
 </details>
 
