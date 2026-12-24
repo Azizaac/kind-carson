@@ -4,47 +4,49 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-23-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-24-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" Premature optimization is the root of all evil. "*  
-> — **Donald Knuth**
+> *" Software is a great combination between artistry and engineering. "*  
+> — **Bill Gates**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-23`)
+## 📌 Latest Digest Snapshot (`2026-12-24`)
 
-### 💡 Today I Learned: Architecture & API
-#### Design Idempotent APIs with `Idempotency-Key`
+### 💡 Today I Learned: Security Engineering
+#### Timing Attacks & Safe String Comparison
 
-Payment gateways and state-mutating POST endpoints must prevent duplicate execution due to client retries or network drops.
-Accept a client-generated UUID in the `Idempotency-Key` header:
-1. Cache the request status in Redis: `SET key uuid NX EX 86400`.
-2. If key exists, return the cached previous response immediately.
-3. If new, process the request, store the response in Redis, and return.
+Comparing secret hashes or API tokens using standard `==` is vulnerable to timing attacks (it exits early on the first mismatched byte).
+In Python, always use `hmac.compare_digest`:
+```python
+import hmac
+is_valid = hmac.compare_digest(user_token, secret_token)
+```
+This runs in constant time, preventing attackers from measuring response latency to deduce tokens.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**codecrafters-io/build-your-own-x**](https://github.com/codecrafters-io/build-your-own-x) (`Markdown` | **★ 570,614**)
+- ⭐ [**codecrafters-io/build-your-own-x**](https://github.com/codecrafters-io/build-your-own-x) (`Markdown` | **★ 570,807**)
   > Master programming by recreating your favorite technologies from scratch.
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 508,084**)
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 509,123**)
   > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
 
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 505,981**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 506,111**)
   > A collective list of free APIs
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,507**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,514**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 404,208**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 404,259**)
   > :books: Freely available programming books
 
 
@@ -52,26 +54,26 @@ Accept a client-generated UUID in the `Idempotency-Key` header:
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**Starship Caught**](https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt) · `1231 pts` · *by iamronaldo*
-- [**Tell HN: Upvote interesting stories on /newest**](https://news.ycombinator.com/item?id=51008888) · `621 pts` · *by surprisetalk*
-- [**Mistral Discovery: Frontier AI in the hands of scientists**](https://mistral.ai/news/mistral-discovery/) · `1385 pts` · *by notfried*
-- [**OpenRouter Introduces "Verified ZDR"**](https://openrouter.ai/blog/announcements/verified-zdr/) · `404 pts` · *by Seattle3503*
+- [**A sonnet for another machine**](https://openai.com/index/surprising-agent-behavior-in-eim1/) · `202 pts` · *by frabjoused*
+- [**We are entering the software singularity**](https://borischerny.com/ai/2026/12/21/software-singularity.html) · `528 pts` · *by carnevalem*
+- [**Shellvetica**](https://eieio.games/shellvetica/) · `990 pts` · *by samwho*
+- [**The PalmPilot was a software wonderland–no app store required**](https://www.fastcompany.com/91648185/palmpilot-apps) · `52 pts` · *by rbanffy*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**What's Your Chinese Zodiac Animal? Join The Third Cup's New Year Postcard Event**](https://dev.to/thethirdcup/whats-your-chinese-zodiac-animal-join-the-third-cups-new-year-postcard-event-1o94) `#community` `#discuss` `#showdev` · *by xulingfeng*
-- [**DEVengers Weekly #2 | 6 Top 7 Wins, Early Access Pro Org & 200-Star Open Source**](https://dev.to/devengers/devengers-weekly-2-6-top-7-wins-early-access-pro-org-200-star-open-source-1md1) `#devengers` `#opensource` `#discuss` · *by Dhruv Jani*
-- [**Why Are We Rewriting Everything in Rust?**](https://dev.to/necoz/why-are-we-rewriting-everything-in-rust-2g72) `#rust` `#development` · *by gulnur*
-- [**I gave an AI agent delete rights in my AWS account. It went for prod 6 times.**](https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0) `#devchallenge` `#sentrychallenge` `#ai` · *by Sarvar Nadaf*
+- [**is-kit Reached 300 Stars ⭐🎉 100+ Stars in Just One Month?!**](https://dev.to/necoz/is-kit-reached-300-stars-100-stars-in-just-one-month-31oe) `#typescript` `#opensource` `#webdev` · *by nyaomaru*
+- [**I Built an Agentic Video Editor Without Reading the Code**](https://dev.to/nickytonline/i-built-an-agentic-video-editor-without-reading-the-code-47l6) `#openclawchallenge` `#openclaw` `#openshell` · *by Nick Taylor*
+- [**A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts**](https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2) `#ai` `#showdev` `#githubcopilot` · *by Earl Grey*
+- [**Three Years of Trust in an Imperfect Human–AI Working Relationship**](https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m) `#discuss` `#ai` `#mentalhealth` · *by Peter Vivo*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $47,296.00 | 🟢 `+3.58%` |
-| **Ethereum** | `ETH` | $1,526.15 | 🟢 `+2.08%` |
-| **Solana** | `SOL` | $58.72 | 🟢 `+1.26%` |
-| **BNB** | `BNB` | $451.74 | 🟢 `+1.60%` |
+| **Bitcoin** | `BTC` | $47,167.00 | 🔴 `-0.15%` |
+| **Ethereum** | `ETH` | $1,530.32 | 🟢 `+0.37%` |
+| **Solana** | `SOL` | $59.06 | 🟢 `+0.64%` |
+| **BNB** | `BNB` | $453.32 | 🟢 `+0.40%` |
 
 ---
 
@@ -80,6 +82,7 @@ Accept a client-generated UUID in the `Idempotency-Key` header:
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-24](digest/2026/12/2026-12-24.md)
 - 📄 [2026-12-23](digest/2026/12/2026-12-23.md)
 - 📄 [2026-12-22](digest/2026/12/2026-12-22.md)
 - 📄 [2026-12-21](digest/2026/12/2026-12-21.md)
@@ -94,7 +97,6 @@ Accept a client-generated UUID in the `Idempotency-Key` header:
 - 📄 [2026-12-12](digest/2026/12/2026-12-12.md)
 - 📄 [2026-12-11](digest/2026/12/2026-12-11.md)
 - 📄 [2026-12-10](digest/2026/12/2026-12-10.md)
-- 📄 [2026-12-09](digest/2026/12/2026-12-09.md)
 
 </details>
 
