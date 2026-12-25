@@ -4,49 +4,48 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-24-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-25-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" Software is a great combination between artistry and engineering. "*  
-> — **Bill Gates**
+> *" The best code is no code at all. "*  
+> — **Jeff Atwood**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-24`)
+## 📌 Latest Digest Snapshot (`2026-12-25`)
 
-### 💡 Today I Learned: Security Engineering
-#### Timing Attacks & Safe String Comparison
+### 💡 Today I Learned: Terminal Productivity
+#### Quick File Backup & Directory Jumping in Bash
 
-Comparing secret hashes or API tokens using standard `==` is vulnerable to timing attacks (it exits early on the first mismatched byte).
-In Python, always use `hmac.compare_digest`:
-```python
-import hmac
-is_valid = hmac.compare_digest(user_token, secret_token)
+Use brace expansion for quick file backups without retyping:
+```bash
+cp /etc/nginx/nginx.conf{,.backup}
+# Expands to: cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.backup
 ```
-This runs in constant time, preventing attackers from measuring response latency to deduce tokens.
+And use `cd -` to instantly flip between your current directory and the previous one.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**codecrafters-io/build-your-own-x**](https://github.com/codecrafters-io/build-your-own-x) (`Markdown` | **★ 570,807**)
+- ⭐ [**codecrafters-io/build-your-own-x**](https://github.com/codecrafters-io/build-your-own-x) (`Markdown` | **★ 570,953**)
   > Master programming by recreating your favorite technologies from scratch.
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 509,123**)
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 510,080**)
   > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
 
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 506,111**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 506,212**)
   > A collective list of free APIs
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,514**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,544**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 404,259**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 404,306**)
   > :books: Freely available programming books
 
 
@@ -54,26 +53,26 @@ This runs in constant time, preventing attackers from measuring response latency
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**A sonnet for another machine**](https://openai.com/index/surprising-agent-behavior-in-eim1/) · `202 pts` · *by frabjoused*
-- [**We are entering the software singularity**](https://borischerny.com/ai/2026/12/21/software-singularity.html) · `528 pts` · *by carnevalem*
-- [**Shellvetica**](https://eieio.games/shellvetica/) · `990 pts` · *by samwho*
-- [**The PalmPilot was a software wonderland–no app store required**](https://www.fastcompany.com/91648185/palmpilot-apps) · `52 pts` · *by rbanffy*
+- [**Open-source AI backers are organizing for a Washington fight**](https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight) · `1233 pts` · *by jorispeeters*
+- [**What's New in Ruby 4.1**](https://nithinbekal.com/posts/ruby-4-1/) · `50 pts` · *by nithinbekal*
+- [**Getting Started with Open Models**](https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0) · `839 pts` · *by abalashov*
+- [**Backdoor in upstream anacron since Dec 2025**](https://www.openwall.com/lists/oss-security/2026/12/24/12) · `408 pts` · *by amlweems*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**is-kit Reached 300 Stars ⭐🎉 100+ Stars in Just One Month?!**](https://dev.to/necoz/is-kit-reached-300-stars-100-stars-in-just-one-month-31oe) `#typescript` `#opensource` `#webdev` · *by nyaomaru*
-- [**I Built an Agentic Video Editor Without Reading the Code**](https://dev.to/nickytonline/i-built-an-agentic-video-editor-without-reading-the-code-47l6) `#openclawchallenge` `#openclaw` `#openshell` · *by Nick Taylor*
-- [**A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts**](https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2) `#ai` `#showdev` `#githubcopilot` · *by Earl Grey*
-- [**Three Years of Trust in an Imperfect Human–AI Working Relationship**](https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m) `#discuss` `#ai` `#mentalhealth` · *by Peter Vivo*
+- [**My account got suspended, because of my own tool 😢**](https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7) `#productivity` `#tools` `#ai` · *by EffessDev*
+- [**AI Dev: Specs Don't Work**](https://dev.to/maximsaplin/ai-dev-specs-dont-work-4n5d) `#ai` `#productivity` `#programming` · *by Maxim Saplin*
+- [**I'm Exhausted.**](https://dev.to/eayurt/im-exhausted-1gj6) `#mentalhealth` `#ai` `#discuss` · *by Ender Ahmet Yurt*
+- [**How I made a Python file locker that fights back**](https://dev.to/startupcafe/how-i-made-a-python-file-locker-that-fights-back-3gd8) `#python` `#security` `#programming` · *by Akhouri Anmol Kumar*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $47,167.00 | 🔴 `-0.15%` |
-| **Ethereum** | `ETH` | $1,530.32 | 🟢 `+0.37%` |
-| **Solana** | `SOL` | $59.06 | 🟢 `+0.64%` |
-| **BNB** | `BNB` | $453.32 | 🟢 `+0.40%` |
+| **Bitcoin** | `BTC` | $49,307.00 | 🟢 `+4.53%` |
+| **Ethereum** | `ETH` | $1,565.11 | 🟢 `+2.22%` |
+| **Solana** | `SOL` | $61.48 | 🟢 `+4.12%` |
+| **BNB** | `BNB` | $464.41 | 🟢 `+2.39%` |
 
 ---
 
@@ -82,6 +81,7 @@ This runs in constant time, preventing attackers from measuring response latency
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-25](digest/2026/12/2026-12-25.md)
 - 📄 [2026-12-24](digest/2026/12/2026-12-24.md)
 - 📄 [2026-12-23](digest/2026/12/2026-12-23.md)
 - 📄 [2026-12-22](digest/2026/12/2026-12-22.md)
@@ -96,7 +96,6 @@ This runs in constant time, preventing attackers from measuring response latency
 - 📄 [2026-12-13](digest/2026/12/2026-12-13.md)
 - 📄 [2026-12-12](digest/2026/12/2026-12-12.md)
 - 📄 [2026-12-11](digest/2026/12/2026-12-11.md)
-- 📄 [2026-12-10](digest/2026/12/2026-12-10.md)
 
 </details>
 
