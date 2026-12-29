@@ -4,75 +4,79 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-28-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-29-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" Any fool can write code that a computer can understand. Good programmers write code that humans can understand. "*  
-> — **Martin Fowler**
+> *" First, solve the problem. Then, write the code. "*  
+> — **John Johnson**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-28`)
+## 📌 Latest Digest Snapshot (`2026-12-29`)
 
-### 💡 Today I Learned: Linux & DevOps
-#### Inspect Open Network Ports Without Installing `netstat`
+### 💡 Today I Learned: Database & SQL
+#### Avoid `OFFSET` for Large Pagination (Keyset / Cursor Pagination)
 
-On modern Linux distributions, `ss` is the modern replacement for deprecated `netstat`:
-```bash
-# -t (TCP), -u (UDP), -l (Listening), -p (Process), -n (Numeric ports)
-sudo ss -tulpn
+`LIMIT 20 OFFSET 100000` forces the database engine to scan 100,020 rows and discard the first 100,000, causing severe I/O bottlenecks.
+Instead, use **Keyset Pagination (Seek method)**:
+```sql
+SELECT id, title, created_at 
+FROM posts 
+WHERE id > 100000 
+ORDER BY id ASC 
+LIMIT 20;
 ```
-It is much faster than `netstat` because it reads socket stats directly from kernel space via netlink.
+This utilizes the B-Tree primary index directly in O(log N) lookup time.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**codecrafters-io/build-your-own-x**](https://github.com/codecrafters-io/build-your-own-x) (`Markdown` | **★ 571,583**)
-  > Master programming by recreating your favorite technologies from scratch.
-
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 512,941**)
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 514,466**)
   > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
 
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 506,703**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 506,933**)
   > A collective list of free APIs
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,642**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,687**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 404,469**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 404,544**)
   > :books: Freely available programming books
+
+- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 397,008**)
+  > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
 ---
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**M4 Max on Linux: up to 2.8× the battery life**](https://axxzywastaken.github.io/aurora-feed/) · `278 pts` · *by cwaffles*
-- [**Writing Leads to Thinking (and Not the Other Way Around)**](https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-february-2010/) · `59 pts` · *by pavel_lishin*
-- [**Pulling up the ladder, locking down the future**](https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/) · `1240 pts` · *by joshstrange*
-- [**Ansible Galaxy down over 24 hours, no ETA for recovery**](https://status.ansible.community) · `102 pts` · *by geerlingguy*
+- [**Not One Case: How Every Single "Rogue AI" Incident Was Prompted to Go Rogue**](https://emeraldbook.org/news/dec-2526-2/) · `167 pts` · *by razorbeamz*
+- [**Removing a fraud prevention test from Claude**](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) · `290 pts` · *by matthieu_bl*
+- [**rm -rf /usr (2011)**](https://github.com/MrMEEE/bumblebee-Old-and-abbandoned/issues/123) · `18 pts` · *by frostbyte64*
+- [**NetBSD: The operating system that refuses to retire**](https://yespress.io/netbsd) · `35 pts` · *by jaypatelani*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**🐾 DEV Pet Corner #12: Show Us Your Pets!**](https://dev.to/hemapriya_kanagala/dev-pet-corner-12-show-us-your-pets-12p) `#discuss` `#community` `#watercooler` · *by Hemapriya Kanagala*
-- [**The Startup Café Weekly ☕ Edition 3, the holiday table**](https://dev.to/startupcafe/the-startup-cafe-weekly-edition-3-the-holiday-table-31gp) `#community` `#startup` `#discuss` · *by Hanzla Baig*
-- [**Yes, December Has 32 Days. No, JavaScript Isn't Broken**](https://dev.to/sylwia-lask/yes-december-has-32-days-no-javascript-isnt-broken-2bn0) `#javascript` `#typescript` `#webdev` · *by Sylwia Laskowska*
-- [**My AI Wrote a Tutorial. I Trashed It and Started Over.**](https://dev.to/embedded/my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-4i48) `#ai` `#tutorial` `#discuss` · *by EffessDev*
+- [**Trying to Get Hired While AI Writes the Code?**](https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7) `#codenewbie` `#career` `#ai` · *by Lauren Lee👩🏼‍💻*
+- [**The Third Cup: Uneventful Days**](https://dev.to/thethirdcup/the-third-cup-uneventful-days-4fac) `#discuss` `#career` `#testing` · *by xulingfeng*
+- [**DEV Gave Me a One Year Badge. I Made Some for You.**](https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7) `#ai` `#community` `#discuss` · *by Earl Grey*
+- [**Software Factories, Explained: From Hitachi in 1969 to Grok Bot and Dots**](https://dev.to/amananandrai/software-factories-explained-from-hitachi-in-1969-to-grok-bot-and-dots-22c8) `#ai` `#agents` `#softwareengineering` · *by amananandrai*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $48,321.00 | 🔴 `-1.76%` |
-| **Ethereum** | `ETH` | $1,556.34 | 🔴 `-1.34%` |
-| **Solana** | `SOL` | $59.09 | 🔴 `-1.27%` |
-| **BNB** | `BNB` | $458.78 | 🔴 `-1.74%` |
+| **Bitcoin** | `BTC` | $49,036.00 | 🟢 `+1.43%` |
+| **Ethereum** | `ETH` | $1,578.13 | 🟢 `+1.50%` |
+| **Solana** | `SOL` | $60.19 | 🟢 `+1.86%` |
+| **BNB** | `BNB` | $462.72 | 🟢 `+0.81%` |
 
 ---
 
@@ -81,6 +85,7 @@ It is much faster than `netstat` because it reads socket stats directly from ker
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-29](digest/2026/12/2026-12-29.md)
 - 📄 [2026-12-28](digest/2026/12/2026-12-28.md)
 - 📄 [2026-12-27](digest/2026/12/2026-12-27.md)
 - 📄 [2026-12-26](digest/2026/12/2026-12-26.md)
@@ -95,7 +100,6 @@ It is much faster than `netstat` because it reads socket stats directly from ker
 - 📄 [2026-12-17](digest/2026/12/2026-12-17.md)
 - 📄 [2026-12-16](digest/2026/12/2026-12-16.md)
 - 📄 [2026-12-15](digest/2026/12/2026-12-15.md)
-- 📄 [2026-12-14](digest/2026/12/2026-12-14.md)
 
 </details>
 
