@@ -4,79 +4,83 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-29-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2026-12-30-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" First, solve the problem. Then, write the code. "*  
-> — **John Johnson**
+> *" Make it work, make it right, make it fast. "*  
+> — **Kent Beck**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-29`)
+## 📌 Latest Digest Snapshot (`2026-12-30`)
 
-### 💡 Today I Learned: Database & SQL
-#### Avoid `OFFSET` for Large Pagination (Keyset / Cursor Pagination)
+### 💡 Today I Learned: Docker Best Practices
+#### Use Multi-Stage Builds to Minimize Image Attack Surface
 
-`LIMIT 20 OFFSET 100000` forces the database engine to scan 100,020 rows and discard the first 100,000, causing severe I/O bottlenecks.
-Instead, use **Keyset Pagination (Seek method)**:
-```sql
-SELECT id, title, created_at 
-FROM posts 
-WHERE id > 100000 
-ORDER BY id ASC 
-LIMIT 20;
+Never ship compilers, build tools, or source code caches into production containers:
+```dockerfile
+# Stage 1: Build
+FROM golang:1.22-alpine AS builder
+WORKDIR /app
+COPY . .
+RUN go build -ldflags="-s -w" -o server .
+
+# Stage 2: Minimal Runtime
+FROM scratch
+COPY --from=builder /app/server /server
+ENTRYPOINT ["/server"]
 ```
-This utilizes the B-Tree primary index directly in O(log N) lookup time.
+Result: Image shrinks from 800MB+ to under 15MB with minimal CVE vulnerabilities.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 514,466**)
+- ⭐ [**codecrafters-io/build-your-own-x**](https://github.com/codecrafters-io/build-your-own-x) (`Markdown` | **★ 572,136**)
+  > Master programming by recreating your favorite technologies from scratch.
+
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 515,946**)
   > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
 
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 506,933**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 507,188**)
   > A collective list of free APIs
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,687**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,715**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 404,544**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 404,582**)
   > :books: Freely available programming books
-
-- ⭐ [**openclaw/openclaw**](https://github.com/openclaw/openclaw) (`TypeScript` | **★ 397,008**)
-  > The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 
 
 ---
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**Not One Case: How Every Single "Rogue AI" Incident Was Prompted to Go Rogue**](https://emeraldbook.org/news/dec-2526-2/) · `167 pts` · *by razorbeamz*
-- [**Removing a fraud prevention test from Claude**](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) · `290 pts` · *by matthieu_bl*
-- [**rm -rf /usr (2011)**](https://github.com/MrMEEE/bumblebee-Old-and-abbandoned/issues/123) · `18 pts` · *by frostbyte64*
-- [**NetBSD: The operating system that refuses to retire**](https://yespress.io/netbsd) · `35 pts` · *by jaypatelani*
+- [**A 26-year-old glibc bug that gives you root without a password**](https://wakefield.co/research/glibc-local-privilege-escalation) · `893 pts` · *by MrFinch*
+- [**I Can't Afford to Quit Facebook**](https://nickafter60.bearblog.dev/i-cant-afford-to-quit-facebook/) · `19 pts` · *by HermanMartinus*
+- [**Ask HN: Best short but information dense books?**](https://news.ycombinator.com/item?id=51109767) · `415 pts` · *by ex-aws-dude*
+- [**Unauthorized exfiltration from a testing environment**](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) · `1591 pts` · *by acossta*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**Trying to Get Hired While AI Writes the Code?**](https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7) `#codenewbie` `#career` `#ai` · *by Lauren Lee👩🏼‍💻*
-- [**The Third Cup: Uneventful Days**](https://dev.to/thethirdcup/the-third-cup-uneventful-days-4fac) `#discuss` `#career` `#testing` · *by xulingfeng*
-- [**DEV Gave Me a One Year Badge. I Made Some for You.**](https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7) `#ai` `#community` `#discuss` · *by Earl Grey*
-- [**Software Factories, Explained: From Hitachi in 1969 to Grok Bot and Dots**](https://dev.to/amananandrai/software-factories-explained-from-hitachi-in-1969-to-grok-bot-and-dots-22c8) `#ai` `#agents` `#softwareengineering` · *by amananandrai*
+- [**CI/CD is underrated**](https://dev.to/thomasbnt/cicd-is-underrated-40j9) `#devops` `#github` `#cicd` · *by Thomas Bonnet*
+- [**An Open-Source Rust GPU Driver in Early Alpha Runs Gemma 4 Within 5% of NVIDIA's**](https://dev.to/gde/an-open-source-rust-gpu-driver-in-early-alpha-runs-gemma-4-within-5-of-nvidias-2e74) `#gemma` `#nvidia` `#rust` · *by xbill*
+- [**My AI agent said it cleared two queues. It never made the call.**](https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg) `#ai` `#aws` `#devops` · *by Sarvar Nadaf*
+- [**OpenAI's researchers couldn't say what their own AI agents decided**](https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g) `#discuss` `#ai` `#devops` · *by Nnamdi Felix Ibe*
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $49,036.00 | 🟢 `+1.43%` |
-| **Ethereum** | `ETH` | $1,578.13 | 🟢 `+1.50%` |
-| **Solana** | `SOL` | $60.19 | 🟢 `+1.86%` |
-| **BNB** | `BNB` | $462.72 | 🟢 `+0.81%` |
+| **Bitcoin** | `BTC` | $47,878.00 | 🔴 `-2.71%` |
+| **Ethereum** | `ETH` | $1,541.72 | 🔴 `-2.56%` |
+| **Solana** | `SOL` | $59.05 | 🔴 `-1.94%` |
+| **BNB** | `BNB` | $454.80 | 🔴 `-1.85%` |
 
 ---
 
@@ -85,6 +89,7 @@ This utilizes the B-Tree primary index directly in O(log N) lookup time.
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2026-12-30](digest/2026/12/2026-12-30.md)
 - 📄 [2026-12-29](digest/2026/12/2026-12-29.md)
 - 📄 [2026-12-28](digest/2026/12/2026-12-28.md)
 - 📄 [2026-12-27](digest/2026/12/2026-12-27.md)
@@ -99,7 +104,6 @@ This utilizes the B-Tree primary index directly in O(log N) lookup time.
 - 📄 [2026-12-18](digest/2026/12/2026-12-18.md)
 - 📄 [2026-12-17](digest/2026/12/2026-12-17.md)
 - 📄 [2026-12-16](digest/2026/12/2026-12-16.md)
-- 📄 [2026-12-15](digest/2026/12/2026-12-15.md)
 
 </details>
 
