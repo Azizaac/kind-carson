@@ -4,47 +4,51 @@
 
 ![Daily Updates](https://img.shields.io/badge/Daily_Update-Active-brightgreen?style=for-the-badge&logo=github-actions)
 ![Curated Content](https://img.shields.io/badge/Content-Tech_Radar_%26_TIL-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Last_Sync-2026-12-31-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Last_Sync-2027-01-01-orange?style=for-the-badge)
 
 <p align="center">
   <b>A curated daily engineering digest, open-source radar, and Today I Learned (TIL) knowledge base.</b><br>
   <i>Maintained automatically via aaPanel / VPS cron & local runner.</i>
 </p>
 
-> *" Premature optimization is the root of all evil. "*  
-> — **Donald Knuth**
+> *" Simplicity is prerequisite for reliability. "*  
+> — **Edsger W. Dijkstra**
 
 </div>
 
 ---
 
-## 📌 Latest Digest Snapshot (`2026-12-31`)
+## 📌 Latest Digest Snapshot (`2027-01-01`)
 
-### 💡 Today I Learned: Architecture & API
-#### Design Idempotent APIs with `Idempotency-Key`
+### 💡 Today I Learned: Python Optimization
+#### Use `__slots__` to Slash Memory Usage in Class Instances
 
-Payment gateways and state-mutating POST endpoints must prevent duplicate execution due to client retries or network drops.
-Accept a client-generated UUID in the `Idempotency-Key` header:
-1. Cache the request status in Redis: `SET key uuid NX EX 86400`.
-2. If key exists, return the cached previous response immediately.
-3. If new, process the request, store the response in Redis, and return.
+When creating millions of lightweight objects, Python dictionaries (`__dict__`) add massive memory overhead. Define `__slots__`:
+```python
+class Coordinate:
+    __slots__ = ('x', 'y')
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+```
+This prevents dynamic attribute creation and can reduce memory footprint by up to **60-70%**.
 
 ---
 
 ### 🔥 GitHub Trending Spotlight
-- ⭐ [**codecrafters-io/build-your-own-x**](https://github.com/codecrafters-io/build-your-own-x) (`Markdown` | **★ 572,406**)
+- ⭐ [**codecrafters-io/build-your-own-x**](https://github.com/codecrafters-io/build-your-own-x) (`Markdown` | **★ 572,672**)
   > Master programming by recreating your favorite technologies from scratch.
 
-- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 517,445**)
+- ⭐ [**morluto/rea**](https://github.com/morluto/rea) (`TypeScript` | **★ 518,539**)
   > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools
 
-- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 507,440**)
+- ⭐ [**public-apis/public-apis**](https://github.com/public-apis/public-apis) (`Python` | **★ 507,647**)
   > A collective list of free APIs
 
-- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,738**)
+- ⭐ [**freeCodeCamp/freeCodeCamp**](https://github.com/freeCodeCamp/freeCodeCamp) (`TypeScript` | **★ 460,772**)
   > freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
 
-- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 404,617**)
+- ⭐ [**EbookFoundation/free-programming-books**](https://github.com/EbookFoundation/free-programming-books) (`Python` | **★ 404,654**)
   > :books: Freely available programming books
 
 
@@ -52,26 +56,26 @@ Accept a client-generated UUID in the `Idempotency-Key` header:
 
 ### 📰 Tech Radar Highlights
 #### 🌐 Hacker News Top Discussions
-- [**NIST – Cryptographic Algorithm Transitions**](https://csrc.nist.gov/projects/crypto-transitions) · `437 pts` · *by jacobedawson*
-- [**Ladybird is now available for Windows**](https://ladybird.org/posts/windows-alpha/) · `1021 pts` · *by frabjoused*
-- [**Computer, Please**](https://computerplease.dev/) · `87 pts` · *by handfuloflight*
-- [**How LLMs work, an intuitive and visual guide**](https://www.jonathanlhuang.com/llms/) · `870 pts` · *by jonathanhuang*
+- [**River-1-Base: 2.66T-parameter open-weight model**](https://river.ai/river-1-base) · `708 pts` · *by jasondavies*
+- [**The Last Shelf – A Project to Decentralize Anna's Archive**](https://thelastshelf.org/) · `98 pts` · *by rzk*
+- [**The Joy of Kintsugi**](https://www.autodidacts.io/the-joy-of-kintsugi/) · `20 pts` · *by Curiositry*
+- [**Squid reveal a different evolutionary route to complex nervous systems**](https://scitechdaily.com/squid-are-breaking-the-rules-of-how-brains-grow/) · `24 pts` · *by momentmaker*
 
 #### ✍️ Dev.to Trending Community Reads
-- [**changelog-bot v1.0.0 Is Here!! 🎉🤖**](https://dev.to/necoz/changelog-bot-v100-is-here-1gcl) `#opensource` `#githubactions` `#cli` · *by nyaomaru*
-- [**Who’s at Your Table? Come Sit for a While at The Third Cup**](https://dev.to/thethirdcup/whos-at-your-table-come-sit-for-a-while-at-the-third-cup-399c) `#discuss` `#community` `#showdev` · *by xulingfeng*
-- [**A Rust GPU Driver Against NVIDIA's Own: Gemma 4 on an RTX 3050, Side by Side**](https://dev.to/gde/a-rust-gpu-driver-against-nvidias-own-gemma-4-on-an-rtx-3050-side-by-side-57lj) `#gemma` `#nvidia` `#rust` · *by xbill*
-- [**Embracing the Delulu in 2027**](https://dev.to/heraistudio/embracing-the-delulu-in-2027-n7h) `#career` `#motivation` `#newyearchallenge` · *by Jen Looper*
+- [**Our 10th Year, and a New Home: DEV's 2026 in Review 🎉**](https://dev.to/devteam/our-10th-year-and-a-new-home-devs-2026-in-review-2lhb) `#devto` `#community` `#discuss` · *by Jess Lee*
+- [**Monthly Dev Report: GRAND FINALE**](https://dev.to/francistrdev/monthly-dev-report-grand-finale-343a) `#discuss` `#community` `#devjournal` · *by FrancisTRᴅᴇᴠ*
+- [**In 2027, I Want to Ask “What Happened Next?” More Often**](https://dev.to/xulingfeng/in-2027-i-want-to-ask-what-happened-next-more-often-mnc) `#devchallenge` `#newyearchallenge` · *by xulingfeng*
+- [**Open source got me 0 contributors. Going private got me 130 users**](https://dev.to/startupcafe/open-source-got-me-0-contributors-going-private-got-me-130-users-3297) `#opensource` `#discuss` `#startup` · *by Maame Afua A. P. Fordjour *
 
 ---
 
 ### 📊 Crypto & Market Pulse
 | Asset | Symbol | Price (USD) | 24h Trend |
 | :--- | :--- | :--- | :--- |
-| **Bitcoin** | `BTC` | $51,316.00 | 🟢 `+7.17%` |
-| **Ethereum** | `ETH` | $1,646.65 | 🟢 `+6.74%` |
-| **Solana** | `SOL` | $61.35 | 🟢 `+3.89%` |
-| **BNB** | `BNB` | $477.92 | 🟢 `+5.04%` |
+| **Bitcoin** | `BTC` | $49,106.00 | 🔴 `-4.15%` |
+| **Ethereum** | `ETH` | $1,591.12 | 🔴 `-3.28%` |
+| **Solana** | `SOL` | $59.87 | 🔴 `-2.23%` |
+| **BNB** | `BNB` | $462.79 | 🔴 `-3.10%` |
 
 ---
 
@@ -80,6 +84,7 @@ Accept a client-generated UUID in the `Idempotency-Key` header:
 <details>
 <summary><b>Click to expand past digests</b></summary>
 
+- 📄 [2027-01-01](digest/2027/01/2027-01-01.md)
 - 📄 [2026-12-31](digest/2026/12/2026-12-31.md)
 - 📄 [2026-12-30](digest/2026/12/2026-12-30.md)
 - 📄 [2026-12-29](digest/2026/12/2026-12-29.md)
@@ -94,7 +99,6 @@ Accept a client-generated UUID in the `Idempotency-Key` header:
 - 📄 [2026-12-20](digest/2026/12/2026-12-20.md)
 - 📄 [2026-12-19](digest/2026/12/2026-12-19.md)
 - 📄 [2026-12-18](digest/2026/12/2026-12-18.md)
-- 📄 [2026-12-17](digest/2026/12/2026-12-17.md)
 
 </details>
 
